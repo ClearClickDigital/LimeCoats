@@ -1,0 +1,157 @@
+import { useEffect, useRef, useState } from "react";
+
+import { BrandMark } from "./Brand";
+import { CornerButton } from "./CornerButton";
+import { contact, navLinks } from "@/lib/site-content";
+import { useSectionHref } from "@/lib/section-link";
+
+/** Distance, in px, over which the header goes from clear and tall to solid and compact. */
+const SHRINK_DISTANCE = 240;
+
+export function SiteHeader() {
+  const ref = useRef<HTMLElement>(null);
+  const [open, setOpen] = useState(false);
+  const href = useSectionHref();
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const p = Math.min(1, Math.max(0, window.scrollY / SHRINK_DISTANCE));
+      el.style.setProperty("--hp", p.toFixed(3));
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (frame) cancelAnimationFrame(frame);
+    };
+  }, []);
+
+  useEffect(() => {
+    document.body.style.overflow = open ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [open]);
+
+  return (
+    <>
+      <header
+        ref={ref}
+        className="site-header fixed inset-x-0 top-0 z-50 flex items-center text-cream"
+      >
+        <div className="mx-auto flex w-full max-w-[100rem] items-center justify-between gap-8 px-6 md:px-12">
+          <a
+            href={href("#top")}
+            className="flex items-center gap-3"
+            aria-label="Limecoats home"
+          >
+            <BrandMark className="text-olive-soft" />
+            <span className="flex flex-col leading-none">
+              <span className="brand-word font-wordmark font-semibold tracking-[0.2em]">
+                LIMECOATS
+              </span>
+              <span className="brand-tag mt-1 text-[0.58rem] uppercase tracking-[0.34em] text-cream/80">
+                Luxury Lime Finishes
+              </span>
+            </span>
+          </a>
+
+          <nav aria-label="Main" className="hidden items-center gap-9 lg:flex">
+            {navLinks.map((link) => (
+              <a
+                key={link.href}
+                href={href(link.href)}
+                className="group relative py-2 text-[0.72rem] font-medium uppercase tracking-[0.22em] text-cream/85 transition-colors hover:text-cream"
+              >
+                {link.label}
+                <span className="absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 bg-olive-soft transition-transform duration-500 group-hover:scale-x-100" />
+              </a>
+            ))}
+          </nav>
+
+          <div className="flex items-center gap-5">
+            <div className="hidden md:block">
+              <CornerButton size="compact" href={contact.phoneHref}>
+                Book a visit
+              </CornerButton>
+            </div>
+            <button
+              type="button"
+              onClick={() => setOpen(true)}
+              aria-expanded={open}
+              aria-controls="site-menu"
+              className="flex h-11 w-11 shrink-0 flex-col items-center justify-center gap-1.5 text-cream lg:hidden"
+            >
+              <span className="sr-only">Open menu</span>
+              <span className="h-0.5 w-7 bg-current" />
+              <span className="h-0.5 w-7 bg-current" />
+              <span className="h-0.5 w-7 bg-current" />
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <div
+        id="site-menu"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Menu"
+        hidden={!open}
+        className="fixed inset-0 z-[60] flex flex-col bg-ink px-6 pb-10 pt-6 text-cream lg:hidden"
+      >
+        <div className="flex items-center justify-between">
+          <span className="flex items-center gap-3">
+            <BrandMark className="w-9 text-olive-soft" />
+            <span className="font-wordmark text-lg font-semibold tracking-[0.2em]">
+              LIMECOATS
+            </span>
+          </span>
+          <button
+            type="button"
+            onClick={() => setOpen(false)}
+            className="h-11 px-2 text-[0.7rem] uppercase tracking-[0.24em]"
+          >
+            Close
+          </button>
+        </div>
+        <nav aria-label="Mobile" className="mt-12 flex flex-col">
+          {navLinks.map((link, i) => (
+            <a
+              key={link.href}
+              href={href(link.href)}
+              onClick={() => setOpen(false)}
+              className="flex items-baseline gap-5 border-b border-cream/15 py-4 font-display text-4xl font-light"
+            >
+              <span className="w-6 font-sans text-[0.65rem] tracking-[0.2em] text-olive-soft">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              {link.label}
+            </a>
+          ))}
+        </nav>
+        <div className="mt-auto space-y-1 text-sm text-cream/75">
+          <CornerButton
+            size="compact"
+            href={contact.phoneHref}
+            className="mb-2"
+          >
+            Book a visit
+          </CornerButton>
+          <a href={contact.phoneHref} className="block">
+            {contact.phoneDisplay}
+          </a>
+          <a href={`mailto:${contact.email}`} className="block">
+            {contact.email}
+          </a>
+        </div>
+      </div>
+    </>
+  );
+}
