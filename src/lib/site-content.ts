@@ -20,7 +20,7 @@ import project4 from "@/assets/projects/project-4.jpg";
 import project5 from "@/assets/projects/project-5.jpg";
 import project6 from "@/assets/projects/project-6.jpg";
 import DhPPHMkBFdk from "@/assets/reels-limecoats/DhPPHMkBFdk.jpg";
-import DgXLoU7gom from "@/assets/reels-limecoats/DgXLoU7go-m.jpg";
+import DgXLoU7gom from "@/assets/reels-limecoats/DgxLoU7go-m.jpg";
 import Dgt186muQKM from "@/assets/reels-limecoats/Dgt186muQKM.jpg";
 import Dght99VhI3H from "@/assets/reels-limecoats/Dght99VhI3H.jpg";
 import DgcnEBiMvIy from "@/assets/reels-limecoats/DgcnEBiMvIy.jpg";
