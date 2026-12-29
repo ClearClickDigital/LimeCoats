@@ -50,7 +50,7 @@ export function ProjectsPage() {
       />
 
       <section className="bg-background py-16 md:py-20">
-        <div className="mx-auto max-w-[100rem] px-6 md:px-12">
+        <div className="site-container">
           <Reveal className="text-center">
             <div className="flex w-full justify-center text-olive-deep">
               <SectionLabel index="">Selected work</SectionLabel>

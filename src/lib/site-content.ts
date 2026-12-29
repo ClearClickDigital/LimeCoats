@@ -566,6 +566,7 @@ export type Artisan = {
   role: string;
   note: string;
   image?: string;
+  linkedin?: string;
 };
 
 // Portraits are optimised copies of the original src/assets/company-employees

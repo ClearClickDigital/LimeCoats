@@ -49,7 +49,7 @@ export function SiteHeader() {
         ref={ref}
         className="site-header fixed inset-x-0 top-0 z-50 flex items-center text-cream"
       >
-        <div className="mx-auto flex w-full max-w-[100rem] items-center justify-between gap-8 px-6 md:px-12">
+        <div className="site-container mx-auto flex w-full max-w-[100rem] items-center justify-between gap-8">
           <Link href={href("#top")} className="flex items-center gap-3" aria-label="Limecoats home">
             <BrandMark className="text-olive-soft" />
             <span className="flex flex-col leading-none">
@@ -99,6 +99,7 @@ export function SiteHeader() {
 
       <div
         id="site-menu"
+        data-lenis-prevent
         role="dialog"
         aria-modal="true"
         aria-label="Menu"

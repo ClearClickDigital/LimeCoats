@@ -42,6 +42,7 @@ export function Lightbox({
   return (
     <dialog
       ref={ref}
+      data-lenis-prevent
       aria-label={`${item.title} ${label}`}
       onClose={onClose}
       onClick={(e) => e.target === e.currentTarget && ref.current?.close()}

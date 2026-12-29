@@ -37,7 +37,7 @@ export function PageBanner({
         style={{ objectPosition: imagePosition }}
       />
       <div className="pointer-events-none absolute inset-0 bg-black/70" />
-      <div className="relative mx-auto flex min-h-[26rem] max-w-[100rem] flex-col justify-center px-6 pb-24 pt-24 md:px-12 md:pt-32">
+      <div className="site-container mx-auto flex min-h-[26rem] max-w-[100rem] flex-col justify-center pb-24 pt-24 md:pt-32">
         {label ? (
           <Reveal>
             <div className="text-olive-soft">

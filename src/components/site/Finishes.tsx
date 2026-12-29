@@ -71,7 +71,7 @@ export function Finishes() {
 
   return (
     <section id="finishes" className="relative bg-sand pt-12 md:pt-16 pb-16 md:pb-20">
-      <div className="mx-auto max-w-[100rem] px-6 md:px-12">
+      <div className="site-container">
         <div className="text-center">
           <h2 className="font-display text-[clamp(2.2rem,4.5vw,4rem)] font-light leading-none">
             Our <em className="text-olive-deep">finishes.</em>

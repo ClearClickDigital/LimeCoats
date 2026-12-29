@@ -3,7 +3,6 @@
 import Image from "next/image";
 import { useScrollProgress } from "@/lib/useScrollProgress";
 import { CornerButton } from "./CornerButton";
-import { CornerArt } from "./CornerArt";
 import { Reveal } from "./Reveal";
 import { SectionLabel } from "./Brand";
 
@@ -50,7 +49,7 @@ export function AboutStory() {
 
   return (
     <section className="bg-background py-12 md:py-16">
-      <div className="mx-auto max-w-[100rem] px-6 md:px-12">
+      <div className="site-container">
         <div className="mx-auto max-w-[88rem] lg:grid lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:items-center lg:gap-20">
           {/* Image side: left on lg, first (stacked) below lg */}
           <Reveal>
@@ -109,10 +108,7 @@ export function AboutStory() {
                 </div>
               </div>
 
-              {/* Brushed corner frames ~110px (64px mobile), facing outwards */}
-              <CornerArt className="left-0 top-0 h-28 w-[110px] max-[480px]:h-16 max-[480px]:w-16" />
-              <CornerArt className="bottom-0 right-0 h-28 w-[110px] rotate-180 max-[480px]:h-16 max-[480px]:w-16" />
-            </div>
+              </div>
           </Reveal>
 
           {/* Text side */}

@@ -74,7 +74,7 @@ export function Testimonials() {
         if (e.key === "ArrowRight") next();
       }}
     >
-      <div className="mx-auto max-w-[100rem] px-6 md:px-12">
+      <div className="site-container">
         <Reveal className="flex flex-col items-center text-center">
           <div className="flex w-full justify-center text-olive-deep">
             <SectionLabel index="">Testimonials</SectionLabel>

@@ -95,7 +95,7 @@ export function SiteFooter() {
           style={{ backgroundImage: `url(${ctaFooter})` }}
         >
           <div className="pointer-events-none absolute inset-0 bg-black/65" />
-          <div className="relative px-6 py-12 md:px-12 md:py-16 lg:pl-[max(3rem,calc((100vw-100rem)/2+3rem))] flex h-full flex-col">
+          <div className="relative pl-(--gutter) pr-6 md:pr-12 py-12 md:py-16 flex h-full flex-col">
             <p className="text-[0.7rem] font-medium uppercase tracking-[0.32em] text-olive-soft">
               Our Experience Centre
             </p>
@@ -177,7 +177,7 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="flex flex-col justify-center bg-ink px-6 py-12 md:px-12 md:py-16 lg:pl-12 lg:pr-[max(3rem,calc((100vw-100rem)/2+3rem))]">
+        <div className="flex flex-col justify-center bg-ink pl-(--gutter) pr-(--gutter) lg:pl-12 py-12 md:py-16">
           <form onSubmit={handleSubmit} className="space-y-5 w-full">
             <div>
               <label className="block text-[0.7rem] uppercase tracking-[0.24em] text-olive-soft mb-0.5">
@@ -239,19 +239,19 @@ export function SiteFooter() {
                   Your email client should open with a pre-filled message. Press Send to send it. A
                   form service is needed for direct submission from this site.
                 </p>
-              ) : (
-                <div className="px-2">
-                  <CornerButton type="submit" className="w-full">
-                    Send enquiry
-                  </CornerButton>
-                </div>
-              )}
+) : (
+                  <div className="px-2">
+                    <CornerButton type="submit" className="w-full">
+                      Send enquiry
+                    </CornerButton>
+                  </div>
+                )}
             </div>
           </form>
         </div>
       </Reveal>
 
-      <div className="mx-auto max-w-[100rem] px-6 md:px-12">
+      <div className="site-container">
         <div className="mt-0 flex flex-col gap-8 border-t border-cream/15 py-8 md:flex-row md:items-center md:justify-between">
           <nav
             aria-label="Footer"

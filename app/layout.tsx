@@ -3,6 +3,7 @@ import { Cardo, Cinzel, Instrument_Sans } from "next/font/google";
 import type { ReactNode } from "react";
 
 import "./globals.css";
+import { LenisProvider } from "@/components/LenisProvider";
 import { absoluteUrl, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 import { contact, socials } from "@/lib/site-content";
 
@@ -113,7 +114,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" className={`${cardo.variable} ${cinzel.variable} ${instrumentSans.variable}`}>
       <body>
-        {children}
+        <LenisProvider>
+          {children}
+        </LenisProvider>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString }} />
       </body>
     </html>

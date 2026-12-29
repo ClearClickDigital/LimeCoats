@@ -4,7 +4,7 @@ import { About } from "@/components/site/About";
 import { Benefits } from "@/components/site/Benefits";
 import { Finishes } from "@/components/site/Finishes";
 import { Hero } from "@/components/site/Hero";
-import { Projects } from "@/components/site/Projects";
+import { RecentWork } from "@/components/site/RecentWork";
 import { Reels } from "@/components/site/Reels";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { SiteHeader } from "@/components/site/SiteHeader";
@@ -33,7 +33,16 @@ export default function HomePage() {
         <About />
         <Benefits />
         <Finishes />
-        <Projects />
+        <RecentWork
+          label="Our projects"
+          heading={
+            <>
+              Homes, studios and restaurants{" "}
+              <em className="text-olive-deep">across Mumbai and beyond.</em>
+            </>
+          }
+          description="A selection of the clients and sites Limecoats has worked on, from Juhu bungalows to villas in Karjat and Khandala."
+        />
         <Testimonials />
         <Reels />
       </main>

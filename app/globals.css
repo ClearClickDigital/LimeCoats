@@ -180,7 +180,6 @@
   }
 
   html {
-    scroll-behavior: smooth;
     scroll-padding-top: var(--header-h);
   }
 
@@ -343,4 +342,18 @@
   .fade-in {
     animation: none;
   }
+}
+
+/* Shared content gutter: 1.5x the current 20px (30px) on tablet/desktop. */
+:root {
+  --gutter: 1.5rem;
+}
+@media (min-width: 768px) {
+  :root {
+    --gutter: max(4.5rem, calc((100vw - 100rem) * 0.75 + 4.5rem));
+  }
+}
+.site-container {
+  width: 100%;
+  padding-inline: var(--gutter);
 }

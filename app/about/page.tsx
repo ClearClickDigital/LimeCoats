@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-import { TrustedCarousel } from "@/components/TrustedCarousel";
+import { RecentWork } from "@/components/site/RecentWork";
 import { AboutArtisans } from "@/components/site/AboutArtisans";
 import { AboutPrinciples } from "@/components/site/AboutPrinciples";
 import { AboutStory } from "@/components/site/AboutStory";
@@ -43,7 +43,15 @@ export default function AboutRoute() {
         <AboutPrinciples />
         <HowWeWork />
         <AboutArtisans />
-        <TrustedCarousel />
+        <RecentWork
+          label="Recent work"
+          heading={
+            <>
+              Walls we are <em className="text-olive-deep">proud of</em>
+            </>
+          }
+          description="Homes, studios and restaurants finished by hand, in Mumbai and beyond."
+        />
       </main>
       <SiteFooter />
     </>

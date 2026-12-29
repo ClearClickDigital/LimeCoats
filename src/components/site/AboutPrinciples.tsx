@@ -1,6 +1,5 @@
 import { Reveal } from "./Reveal";
 import { SectionLabel } from "./Brand";
-import { CornerArt } from "./CornerArt";
 import { PrincipleIcon } from "./PrincipleIcons";
 
 // Optimised copy of the original src/assets/project-lines.png (used as a CSS mask).
@@ -50,7 +49,7 @@ export function AboutPrinciples() {
         className="pointer-events-none absolute inset-x-0 top-0 h-15 bg-gradient-to-b from-background to-transparent"
       />
 
-      <div className="relative mx-auto max-w-[88rem] px-6 md:px-12">
+      <div className="relative site-container">
         <Reveal blur>
           <div className="max-w-4xl">
             <div className="text-olive-deep">
@@ -83,14 +82,6 @@ export function AboutPrinciples() {
                 <div className="mt-auto flex flex-col items-center pb-14 text-center">
                   <h3 className="mt-6 font-display text-2xl">{item.title}</h3>
                   <p className="mt-3 text-sm leading-relaxed">{item.text}</p>
-                </div>
-
-                {/* CornerArt corners fade in at the bottom on hover, inside fixed wrappers */}
-                <div className="pointer-events-none absolute bottom-3 left-3 h-7 w-9 overflow-hidden">
-                  <CornerArt className="h-full w-full -scale-y-100 opacity-0 max-lg:hidden transition-opacity duration-400 ease-out group-hover:opacity-100 group-hover:-translate-x-1 group-hover:-translate-y-1" />
-                </div>
-                <div className="pointer-events-none absolute bottom-3 right-3 h-7 w-9 overflow-hidden">
-                  <CornerArt className="h-full w-full rotate-180 opacity-0 max-lg:hidden transition-opacity duration-400 ease-out group-hover:opacity-100 group-hover:translate-x-1 group-hover:-translate-y-1" />
                 </div>
               </div>
             </Reveal>

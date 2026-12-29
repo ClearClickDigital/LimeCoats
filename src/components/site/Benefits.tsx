@@ -305,7 +305,7 @@ export function Benefits() {
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 bottom-0 z-0 h-15 bg-gradient-to-t from-sand to-transparent"
       />
-      <div className="relative z-10 mx-auto max-w-[100rem] px-6 md:px-12">
+      <div className="relative z-10 site-container">
         <Reveal>
           <div className="text-olive-deep">
             <SectionLabel index="">Why lime plaster</SectionLabel>

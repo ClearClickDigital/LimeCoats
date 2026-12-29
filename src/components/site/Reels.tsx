@@ -38,7 +38,7 @@ export function Reels() {
   return (
     <section id="reels" className="bg-background py-12 md:py-16">
       <Reveal>
-        <div className="mx-auto max-w-[100rem] px-6 md:px-12">
+        <div className="site-container">
           <div className="grid grid-cols-2 gap-1.5 lg:h-[calc(100svh-var(--header-h))] lg:min-h-[44rem] lg:grid-cols-5 lg:grid-rows-2 lg:gap-2">
             <div className="order-first col-span-2 grid min-h-0 grid-cols-2 gap-1.5 lg:col-span-1 lg:col-start-3 lg:row-span-2 lg:row-start-1 lg:flex lg:flex-col lg:gap-2">
               <Tile index={8} className="lg:min-h-0 lg:flex-1" />

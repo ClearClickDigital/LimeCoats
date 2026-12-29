@@ -42,7 +42,7 @@ export function Projects() {
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-sand to-transparent"
       />
-      <div className="mx-auto max-w-[100rem] px-6 md:px-12">
+      <div className="site-container">
         <Reveal className="grid gap-8 lg:grid-cols-12 lg:items-start">
           <div className="lg:col-span-8">
             <div className="text-olive-deep">
