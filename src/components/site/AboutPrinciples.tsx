@@ -1,8 +1,10 @@
-import projectLines from "@/assets/project-lines.png";
 import { Reveal } from "./Reveal";
 import { SectionLabel } from "./Brand";
 import { CornerArt } from "./CornerArt";
 import { PrincipleIcon } from "./PrincipleIcons";
+
+// Optimised copy of the original src/assets/project-lines.png (used as a CSS mask).
+const projectLines = "/assets/project-lines.png";
 
 const principles = [
   {
@@ -42,33 +44,11 @@ export function AboutPrinciples() {
           }}
         />
       </div>
-      {/* Single clean top fade matching AboutStory (bg-background); bottom stays pure sand for AboutArtisans */}
+      {/* Single clean top fade matching AboutStory (bg-background); bottom stays pure sand for HowWeWork */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-0 h-15 bg-gradient-to-b from-background to-transparent"
       />
-      {/*
-      BACKUP: previous blend (unmasked texture + dual h-20 fades)
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-20"
-        style={{
-          backgroundColor: "#B8943F",
-          maskImage: `url(${projectLines})`,
-          WebkitMaskImage: `url(${projectLines})`,
-          maskSize: "100% 100%",
-          WebkitMaskSize: "100% 100%",
-        }}
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-background to-transparent"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-sand to-transparent"
-      />
-      */}
 
       <div className="relative mx-auto max-w-[88rem] px-6 md:px-12">
         <Reveal blur>
@@ -80,7 +60,9 @@ export function AboutPrinciples() {
               Limecoats is built on a <em>simple idea</em>
             </h2>
             <p className="mt-4 max-w-3xl text-base leading-relaxed text-muted-foreground">
-              <span className="font-sans text-olive-deep">&ldquo;a wall should do more than hold paint.</span>{" "}
+              <span className="font-sans text-olive-deep">
+                &ldquo;a wall should do more than hold paint.
+              </span>{" "}
               It should breathe, last and feel made for you.&rdquo;
             </p>
           </div>

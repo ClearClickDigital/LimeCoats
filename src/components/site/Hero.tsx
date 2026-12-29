@@ -1,9 +1,12 @@
-import heroImage from "@/assets/hero image.webp";
+import Image from "next/image";
 
 import { BrandMark } from "./Brand";
 import { CornerButton } from "./CornerButton";
 
 const facts = ["Zero VOC", "Toxin-free", "Applied by hand"];
+
+// Optimised copy of the original src/assets/hero image.webp (served from public/).
+const heroImage = "/assets/hero.webp";
 
 export function Hero() {
   return (
@@ -11,10 +14,13 @@ export function Hero() {
       id="top"
       className="relative isolate flex h-svh min-h-[40rem] flex-col overflow-hidden bg-ink text-cream"
     >
-      <img
+      <Image
         src={heroImage}
         alt="Sunlight raking across a hand-finished lime plaster wall with an arched niche"
-        fetchPriority="high"
+        fill
+        preload
+        sizes="100vw"
+        quality={85}
         decoding="async"
         className="hero-settle absolute inset-0 -z-20 h-full w-full object-cover object-[62%_50%]"
       />
@@ -37,15 +43,13 @@ export function Hero() {
           className="hero-rise mt-7 max-w-[16ch] font-display text-[clamp(2.4rem,4.8vw,4.5rem)] font-light leading-[1.02] tracking-[-0.01em]"
           style={{ animationDelay: "300ms" }}
         >
-          Walls that <em className="font-light text-olive-soft">breathe</em>,
-          and age beautifully.
+          Walls that <em className="font-light text-olive-soft">breathe</em>, and age beautifully.
         </h1>
         <p
           className="hero-rise mt-6 max-w-md text-sm leading-[1.2] text-cream/85 md:text-base"
           style={{ animationDelay: "450ms" }}
         >
-          Premium lime plaster and natural surfaces, made in Mumbai and applied
-          across India.
+          Premium lime plaster and natural surfaces, made in Mumbai and applied across India.
         </p>
         <CornerButton
           size="compact"

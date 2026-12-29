@@ -1,13 +1,8 @@
+import Image from "next/image";
 import { contact, reels } from "@/lib/site-content";
 import { Reveal } from "./Reveal";
 
-function Tile({
-  index,
-  className = "",
-}: {
-  index: number;
-  className?: string;
-}) {
+function Tile({ index, className = "" }: { index: number; className?: string }) {
   const reel = reels[index];
   if (!reel) return null;
   return (
@@ -18,12 +13,14 @@ function Tile({
       aria-label={`Watch reel ${index + 1} on Instagram`}
       className={`group relative block aspect-[9/14] overflow-hidden rounded-xl lg:aspect-auto ${className}`}
     >
-      <img
+      <Image
         src={reel.image}
         alt=""
+        fill
+        sizes="(min-width: 1024px) 20vw, 50vw"
         loading="lazy"
         decoding="async"
-        className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:brightness-75 group-focus-visible:brightness-75 motion-safe:group-hover:scale-105 motion-safe:group-focus-visible:scale-105"
+        className="object-cover transition duration-500 group-hover:brightness-75 group-focus-visible:brightness-75 motion-safe:group-hover:scale-105 motion-safe:group-focus-visible:scale-105"
       />
       <svg
         viewBox="0 0 12 14"
@@ -53,8 +50,7 @@ export function Reels() {
                   Walls in <em className="text-olive-soft">the making.</em>
                 </h2>
                 <p className="max-w-xs text-sm leading-[1.2] text-cream/75">
-                  Trowel work, fresh finishes and site visits. Follow the
-                  process on Instagram.
+                  Trowel work, fresh finishes and site visits. Follow the process on Instagram.
                 </p>
                 <a
                   href={contact.instagramUrl}

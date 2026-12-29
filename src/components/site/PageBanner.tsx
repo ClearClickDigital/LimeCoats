@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { Reveal } from "./Reveal";
 
 type PageBannerProps = {
@@ -24,13 +25,15 @@ export function PageBanner({
   className = "",
 }: PageBannerProps) {
   return (
-    <section
-      className={`relative isolate overflow-hidden bg-background ${className}`}
-    >
-      <img
+    <section className={`relative isolate overflow-hidden bg-background ${className}`}>
+      <Image
         src={image}
         alt=""
-        className="absolute inset-0 h-full w-full object-cover"
+        fill
+        preload
+        sizes="100vw"
+        quality={82}
+        className="object-cover"
         style={{ objectPosition: imagePosition }}
       />
       <div className="pointer-events-none absolute inset-0 bg-black/70" />

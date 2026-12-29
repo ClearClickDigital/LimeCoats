@@ -1,3 +1,6 @@
+"use client";
+
+import Image from "next/image";
 import { useState } from "react";
 import { CornerButton } from "./CornerButton";
 import { Reveal } from "./Reveal";
@@ -5,7 +8,9 @@ import { SectionLabel } from "./Brand";
 import { Lightbox } from "./Lightbox";
 import { PageBanner } from "./PageBanner";
 import { clients } from "@/lib/site-content";
-import aboutWall from "@/assets/about-niche-wall.jpg";
+
+// Optimised copy of the original src/assets/about-niche-wall.jpg (banner image).
+const aboutWall = "/assets/about-niche-wall.webp";
 
 type Filter = "all" | "Residential" | "Commercial";
 
@@ -22,9 +27,7 @@ export function ProjectsPage() {
   const [visible, setVisible] = useState(PAGE_SIZE);
   const [open, setOpen] = useState<(typeof clients)[number] | null>(null);
 
-  const shown = clients.filter(
-    (c) => filter === "all" || c.category === filter,
-  );
+  const shown = clients.filter((c) => filter === "all" || c.category === filter);
   const page = shown.slice(0, visible);
   const remaining = shown.length - visible;
 
@@ -53,8 +56,7 @@ export function ProjectsPage() {
               <SectionLabel index="">Selected work</SectionLabel>
             </div>
             <h2 className="mt-6 font-display text-[clamp(2.2rem,3.6vw,3.4rem)] font-light leading-[1.08]">
-              Homes, studios and{" "}
-              <em className="text-olive-soft">restaurants</em>
+              Homes, studios and <em className="text-olive-soft">restaurants</em>
             </h2>
           </Reveal>
 
@@ -66,9 +68,7 @@ export function ProjectsPage() {
                 onClick={() => chooseFilter(f.key)}
                 aria-pressed={filter === f.key}
                 className={`rounded-md px-4 py-2 text-[0.72rem] font-medium uppercase tracking-[0.2em] transition-colors ${
-                  filter === f.key
-                    ? "bg-ink text-cream"
-                    : "bg-olive text-cream hover:bg-olive-deep"
+                  filter === f.key ? "bg-ink text-cream" : "bg-olive text-cream hover:bg-olive-deep"
                 }`}
               >
                 {f.label}
@@ -79,7 +79,6 @@ export function ProjectsPage() {
           <Reveal className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {page.map((c, i) => {
               const images = c.images;
-              const hasImages = images.length > 0;
               return (
                 <button
                   key={`${c.client}-${i}`}
@@ -89,11 +88,13 @@ export function ProjectsPage() {
                   className="group relative block overflow-hidden rounded-xl bg-card p-3 text-left shadow-[0_0_18px_rgb(0_0_0/0.28)] transition-shadow hover:shadow-[0_0_28px_rgb(0_0_0/0.35)]"
                 >
                   <div className="relative aspect-[4/3] overflow-hidden rounded-lg">
-                    <img
-                      src={images[0]}
+                    <Image
+                      src={images[0]!}
                       alt={c.client}
+                      fill
+                      sizes="(min-width: 1024px) 28rem, (min-width: 640px) 45vw, 92vw"
                       loading="lazy"
-                      className="h-full w-full object-cover transition-transform duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-safe:group-hover:scale-[1.06] motion-safe:group-focus-visible:scale-[1.06]"
+                      className="object-cover transition-transform duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-safe:group-hover:scale-[1.06] motion-safe:group-focus-visible:scale-[1.06]"
                     />
                   </div>
                   <div className="mt-3 flex flex-col items-center gap-1 text-center">

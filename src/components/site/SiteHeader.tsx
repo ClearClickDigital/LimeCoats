@@ -1,3 +1,6 @@
+"use client";
+
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
 import { BrandMark } from "./Brand";
@@ -47,11 +50,7 @@ export function SiteHeader() {
         className="site-header fixed inset-x-0 top-0 z-50 flex items-center text-cream"
       >
         <div className="mx-auto flex w-full max-w-[100rem] items-center justify-between gap-8 px-6 md:px-12">
-          <a
-            href={href("#top")}
-            className="flex items-center gap-3"
-            aria-label="Limecoats home"
-          >
+          <Link href={href("#top")} className="flex items-center gap-3" aria-label="Limecoats home">
             <BrandMark className="text-olive-soft" />
             <span className="flex flex-col leading-none">
               <span className="brand-word font-wordmark font-semibold tracking-[0.2em]">
@@ -61,18 +60,18 @@ export function SiteHeader() {
                 Luxury Lime Finishes
               </span>
             </span>
-          </a>
+          </Link>
 
           <nav aria-label="Main" className="hidden items-center gap-9 lg:flex">
             {navLinks.map((link) => (
-              <a
+              <Link
                 key={link.href}
                 href={href(link.href)}
                 className="group relative py-2 text-[0.72rem] font-medium uppercase tracking-[0.22em] text-cream/85 transition-colors hover:text-cream"
               >
                 {link.label}
                 <span className="absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 bg-olive-soft transition-transform duration-500 group-hover:scale-x-100" />
-              </a>
+              </Link>
             ))}
           </nav>
 
@@ -109,9 +108,7 @@ export function SiteHeader() {
         <div className="flex items-center justify-between">
           <span className="flex items-center gap-3">
             <BrandMark className="w-9 text-olive-soft" />
-            <span className="font-wordmark text-lg font-semibold tracking-[0.2em]">
-              LIMECOATS
-            </span>
+            <span className="font-wordmark text-lg font-semibold tracking-[0.2em]">LIMECOATS</span>
           </span>
           <button
             type="button"
@@ -123,7 +120,7 @@ export function SiteHeader() {
         </div>
         <nav aria-label="Mobile" className="mt-12 flex flex-col">
           {navLinks.map((link, i) => (
-            <a
+            <Link
               key={link.href}
               href={href(link.href)}
               onClick={() => setOpen(false)}
@@ -133,15 +130,11 @@ export function SiteHeader() {
                 {String(i + 1).padStart(2, "0")}
               </span>
               {link.label}
-            </a>
+            </Link>
           ))}
         </nav>
         <div className="mt-auto space-y-1 text-sm text-cream/75">
-          <CornerButton
-            size="compact"
-            href={contact.phoneHref}
-            className="mb-2"
-          >
+          <CornerButton size="compact" href={contact.phoneHref} className="mb-2">
             Book a visit
           </CornerButton>
           <a href={contact.phoneHref} className="block">

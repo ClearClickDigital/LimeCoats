@@ -1,20 +1,22 @@
-import {
-  useEffect,
-  useRef,
-  useState,
-  type CSSProperties,
-} from "react";
-import drag1 from "@/assets/textures/Drag/drag (1).jpg";
-import colourwash2 from "@/assets/textures/ColourWash/colourwash (2).jpg";
-import drag2 from "@/assets/textures/Drag/drag (2).jpg";
-import colourwash1 from "@/assets/textures/ColourWash/colourwash.jpg";
+"use client";
+
+import Image from "next/image";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { artisans, type Artisan } from "@/lib/site-content";
 import { useScrollProgress } from "@/lib/useScrollProgress";
 import { SectionLabel } from "./Brand";
 import { CornerArt } from "./CornerArt";
 import { Reveal } from "./Reveal";
 
-const placeholderTextures = [drag1, colourwash2, drag2, colourwash1];
+// Optimised copies of the original placeholder imports from src/assets/textures:
+// Drag/drag (1).jpg, ColourWash/colourwash (2).jpg, Drag/drag (2).jpg,
+// ColourWash/colourwash.jpg.
+const placeholderTextures = [
+  "/assets/textures/Drag/01.webp",
+  "/assets/textures/ColourWash/01.webp",
+  "/assets/textures/Drag/02.webp",
+  "/assets/textures/ColourWash/02.webp",
+];
 const FRAME_OFFSET = 10;
 const INNER_RADIUS = 16; // image corner radius (frame is 10px larger: 26)
 const FRAME_RADIUS = INNER_RADIUS + FRAME_OFFSET; // 26
@@ -65,13 +67,7 @@ function Silhouette() {
       aria-hidden="true"
       className="h-[58%] w-auto max-w-[70%] text-foreground/65"
     >
-      <circle
-        cx="60"
-        cy="44"
-        r="21"
-        stroke="currentColor"
-        strokeWidth="1.2"
-      />
+      <circle cx="60" cy="44" r="21" stroke="currentColor" strokeWidth="1.2" />
       <path
         d="M20 132C20 100 37 80 60 80C83 80 100 100 100 132"
         stroke="currentColor"
@@ -125,7 +121,9 @@ function ArtisanCard({
   const wipeDelay = `${index * 120}ms`;
   const frameDelay = `${index * 120 + 700}ms`;
   const mediaSrc =
-    artisan.image ?? placeholderTextures[index % placeholderTextures.length];
+    artisan.image ??
+    placeholderTextures[index % placeholderTextures.length] ??
+    placeholderTextures[0]!;
 
   const ow = box.w + FRAME_OFFSET * 2;
   const oh = box.h + FRAME_OFFSET * 2;
@@ -192,23 +190,22 @@ function ArtisanCard({
           >
             {/* Reveal scale settle wrapper (kept separate from hover zoom) */}
             <div
-              className={`h-full w-full overflow-hidden motion-reduce:transition-none ${shapeClass}`}
+              className={`relative h-full w-full overflow-hidden motion-reduce:transition-none ${shapeClass}`}
               style={{
                 transform: revealed ? "scale(1)" : "scale(1.15)",
                 transition: `transform 900ms var(--ease-out-soft) ${wipeDelay}`,
                 willChange: "transform",
               }}
             >
-              <img
+              <Image
                 src={mediaSrc}
-                alt={
-                  artisan.image
-                    ? `${artisan.name}, ${artisan.role}`
-                    : ""
-                }
+                alt={artisan.image ? `${artisan.name}, ${artisan.role}` : ""}
+                fill
+                sizes="(min-width: 1024px) 313px, 48vw"
+                quality={82}
                 loading="eager"
                 decoding="async"
-                className={`h-full w-full object-cover object-top transition-transform duration-700 ease-[var(--ease-out-soft)] motion-reduce:transform-none motion-reduce:transition-none ${shapeClass} ${
+                className={`object-cover object-top transition-transform duration-700 ease-[var(--ease-out-soft)] motion-reduce:transform-none motion-reduce:transition-none ${shapeClass} ${
                   isOpen
                     ? "scale-[1.06]"
                     : "[@media(hover:hover)]:group-hover:scale-[1.06] group-focus-visible:scale-[1.06]"
@@ -272,8 +269,10 @@ export function AboutArtisans() {
       window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
       !("IntersectionObserver" in window)
     ) {
-      setRevealed(true);
-      return;
+      // Defer to the next task so reduced-motion visitors see the cards
+      // immediately without a synchronous state update inside the effect.
+      const id = window.setTimeout(() => setRevealed(true), 0);
+      return () => window.clearTimeout(id);
     }
     const io = new IntersectionObserver(
       (entries) => {
@@ -296,18 +295,6 @@ export function AboutArtisans() {
       className="relative overflow-hidden bg-background py-16 text-foreground md:py-20"
     >
       {/* Clean bg-background top edge matching HowWeWork's bottom fade (from-background) */}
-      {/*
-      BACKUP: previous blend (dual h-20 fades from-sand)
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 z-0 h-20 bg-gradient-to-b from-sand to-transparent"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-0 h-20 bg-gradient-to-t from-sand to-transparent"
-      />
-      */}
-
       <div className="relative z-10 mx-auto max-w-[88rem] px-6 md:px-12">
         <Reveal>
           <div className="mx-auto max-w-2xl text-center">
@@ -323,10 +310,7 @@ export function AboutArtisans() {
           </div>
         </Reveal>
 
-        <div
-          ref={scrollRef}
-          className="relative mt-12 pb-8 pt-4 sm:px-6 sm:pb-10 sm:pt-6"
-        >
+        <div ref={scrollRef} className="relative mt-12 pb-8 pt-4 sm:px-6 sm:pb-10 sm:pt-6">
           {/* Two brushed CornerArt accents framing the entire grid */}
           <div
             aria-hidden="true"
@@ -357,9 +341,7 @@ export function AboutArtisans() {
                 index={i}
                 revealed={revealed}
                 isOpen={openIndex === i}
-                onToggle={() =>
-                  setOpenIndex((prev) => (prev === i ? null : i))
-                }
+                onToggle={() => setOpenIndex((prev) => (prev === i ? null : i))}
               />
             ))}
           </div>

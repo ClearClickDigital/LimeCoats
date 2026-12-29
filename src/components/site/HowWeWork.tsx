@@ -1,6 +1,10 @@
+"use client";
+
 import { useEffect, useRef, useState } from "react";
-import texture from "@/assets/about_us_2.png";
 import { Reveal } from "./Reveal";
+
+// Optimised copy of the original src/assets/about_us_2.png (used as a backdrop).
+const texture = "/assets/about-us-2.webp";
 
 type Step = { title: string; text: string };
 
@@ -93,12 +97,10 @@ export function HowWeWork() {
     const measure = () => {
       const gr = grid.getBoundingClientRect();
       setSize({ w: Math.round(gr.width), h: Math.round(gr.height) });
-      const pts = bubbleRefs.current
-        .filter(Boolean)
-        .map((n) => {
-          const r = n!.getBoundingClientRect();
-          return { x: r.left - gr.left + r.width / 2, y: r.top - gr.top + r.height / 2 };
-        });
+      const pts = bubbleRefs.current.filter(Boolean).map((n) => {
+        const r = n!.getBoundingClientRect();
+        return { x: r.left - gr.left + r.width / 2, y: r.top - gr.top + r.height / 2 };
+      });
       setNodes(pts);
     };
     measure();
@@ -120,7 +122,6 @@ export function HowWeWork() {
       const p0 = pts[i]!;
       const p1 = pts[i + 1]!;
       const p2 = pts[i + 2] ?? p1;
-      const p3 = pts[i + 3] ?? p2;
       const c1x = p0.x + (p1.x - p0.x) / 6;
       const c1y = p0.y + (p1.y - p0.y) / 6;
       const c2x = p1.x - (p2.x - p1.x) / 6;
@@ -133,7 +134,7 @@ export function HowWeWork() {
   const showLine = isDesktop && nodes.length === steps.length && pathD !== "";
 
   return (
-    <section className="relative overflow-hidden bg-cover bg-center pt-16 pb-40 md:pt-20 md:pb-44 bg-[#07204f]">
+    <section className="relative overflow-hidden bg-[#07204f] bg-cover bg-center pt-16 pb-40 md:pt-20 md:pb-44">
       <div
         aria-hidden="true"
         className="absolute inset-0 bg-cover bg-center"
@@ -196,7 +197,7 @@ export function HowWeWork() {
                     ref={(el) => {
                       bubbleRefs.current[i] = el;
                     }}
-                    className={`hww-bubble hww-node absolute -top-5 left-1/2 flex h-10 w-10 -translate-x-1/2 items-center justify-center rounded-full border border-olive-soft bg-cream text-[0.7rem] font-medium leading-none text-olive-deep ${reduced ? "" : ""}`}
+                    className="hww-bubble hww-node absolute -top-5 left-1/2 flex h-10 w-10 -translate-x-1/2 items-center justify-center rounded-full border border-olive-soft bg-cream text-[0.7rem] font-medium leading-none text-olive-deep"
                     style={{ animationDelay: `${i * 160}ms` }}
                   >
                     {String(i + 1).padStart(2, "0")}
@@ -205,12 +206,8 @@ export function HowWeWork() {
                     className={reduced ? "" : "hww-text"}
                     style={{ animationDelay: `${160 + i * 160}ms` }}
                   >
-                    <h3 className="font-display text-2xl leading-tight text-cream">
-                      {step.title}
-                    </h3>
-                    <p className="mt-3 text-sm leading-relaxed text-cream/80">
-                      {step.text}
-                    </p>
+                    <h3 className="font-display text-2xl leading-tight text-cream">{step.title}</h3>
+                    <p className="mt-3 text-sm leading-relaxed text-cream/80">{step.text}</p>
                   </div>
                 </div>
               </li>

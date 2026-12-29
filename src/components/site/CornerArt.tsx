@@ -3,13 +3,7 @@
  * are" images can reuse the exact same graphics without duplicating or
  * altering them. Behaviour and visuals are unchanged.
  */
-export function CornerArt({
-  className,
-  compact,
-}: {
-  className: string;
-  compact?: boolean;
-}) {
+export function CornerArt({ className, compact }: { className: string; compact?: boolean }) {
   return (
     <span
       aria-hidden="true"

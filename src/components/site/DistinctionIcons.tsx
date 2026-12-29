@@ -34,14 +34,8 @@ const icons = [
   <>
     <g className="di-sway">
       <path d="M24 40V20" />
-      <path
-        className="stroke-olive"
-        d="M24 28C15 29 10 23 10 16c8-1 14 4 14 12z"
-      />
-      <path
-        className="stroke-olive"
-        d="M24 22c0-9 6-14 14-13 0 8-5 14-14 13z"
-      />
+      <path className="stroke-olive" d="M24 28C15 29 10 23 10 16c8-1 14 4 14 12z" />
+      <path className="stroke-olive" d="M24 22c0-9 6-14 14-13 0 8-5 14-14 13z" />
     </g>
     <path d="M10 40h28" />
   </>,

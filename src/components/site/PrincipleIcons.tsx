@@ -28,14 +28,8 @@ const icons = [
     <circle className="pw-flow stroke-olive" cx="24" cy="24" r="16" />
     <g className="pw-sway">
       <path d="M24 34V18" />
-      <path
-        className="stroke-olive"
-        d="M24 26c-9-1-13-7-13-12 9 0 13 6 13 12z"
-      />
-      <path
-        className="stroke-olive"
-        d="M24 22c0-8 6-12 13-11 0 8-6 12-13 11z"
-      />
+      <path className="stroke-olive" d="M24 26c-9-1-13-7-13-12 9 0 13 6 13 12z" />
+      <path className="stroke-olive" d="M24 22c0-8 6-12 13-11 0 8-6 12-13 11z" />
     </g>
   </>,
   // Excellence: a faceted stone with a twinkle
@@ -47,18 +41,9 @@ const icons = [
   // Trust: two cleanly interlocked rings framed by flowing olive arcs
   <>
     <path d="M25.97 17.96A10 10 0 1 1 21.56 14.66" />
-    <path
-      className="stroke-olive"
-      d="M22.03 30.04A10 10 0 1 1 26.44 33.34"
-    />
-    <path
-      className="pw-flow stroke-olive"
-      d="M11.79 9.45A19 19 0 0 1 36.21 9.45"
-    />
-    <path
-      className="pw-flow stroke-olive"
-      d="M36.21 38.55A19 19 0 0 1 11.79 38.55"
-    />
+    <path className="stroke-olive" d="M22.03 30.04A10 10 0 1 1 26.44 33.34" />
+    <path className="pw-flow stroke-olive" d="M11.79 9.45A19 19 0 0 1 36.21 9.45" />
+    <path className="pw-flow stroke-olive" d="M36.21 38.55A19 19 0 0 1 11.79 38.55" />
   </>,
 ];
 

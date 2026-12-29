@@ -1,3 +1,6 @@
+"use client";
+
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { CornerButton } from "./CornerButton";
 
@@ -55,10 +58,13 @@ export function Lightbox({
               Sample image
             </span>
           )}
-          <img
-            src={item.images[i]}
+          <Image
+            src={item.images[i] ?? item.images[0] ?? ""}
             alt={`${item.title}, ${label} ${i + 1}`}
-            className="h-full w-full object-contain p-3"
+            fill
+            sizes="(min-width: 1024px) 70vw, 90vw"
+            quality={82}
+            className="object-contain p-3"
           />
           {count > 1 && (
             <>
@@ -94,9 +100,7 @@ export function Lightbox({
               ×
             </button>
           </div>
-          <p className="mt-4 text-sm leading-relaxed text-white/70">
-            {item.info}
-          </p>
+          <p className="mt-4 text-sm leading-relaxed text-white/70">{item.info}</p>
           <p className="mt-8 text-[0.7rem] uppercase tracking-[0.24em] text-white/50">
             {label === "variants" ? "Variants" : "Gallery"} ({count})
           </p>
@@ -108,26 +112,16 @@ export function Lightbox({
                 onClick={() => setI(n)}
                 aria-label={`Show ${label} ${n + 1}`}
                 aria-pressed={n === i}
-                className={`aspect-square overflow-hidden rounded-lg border-2 ${n === i ? "border-white" : "border-transparent opacity-50 hover:opacity-100"}`}
+                className={`relative aspect-square overflow-hidden rounded-lg border-2 ${n === i ? "border-white" : "border-transparent opacity-50 hover:opacity-100"}`}
               >
-                <img
-                  src={src}
-                  alt=""
-                  loading="lazy"
-                  className="h-full w-full object-cover"
-                />
+                <Image src={src} alt="" fill sizes="6rem" loading="lazy" className="object-cover" />
               </button>
             ))}
           </div>
           <div className="mt-auto pt-8">
             <p className="mb-4 font-display text-2xl italic">{cta}</p>
             <div className="ml-3" onClick={() => ref.current?.close()}>
-              <CornerButton
-                size="compact"
-                light
-                href="#contact"
-                className="text-white"
-              >
+              <CornerButton size="compact" light href="#contact" className="text-white">
                 Book a visit
               </CornerButton>
             </div>

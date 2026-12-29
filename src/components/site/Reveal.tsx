@@ -1,3 +1,5 @@
+"use client";
+
 import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 
 /** Fades its children up into view the first time they enter the viewport. */
@@ -36,7 +38,7 @@ export function Reveal({
     );
     io.observe(el);
     return () => io.disconnect();
-  }, []);
+  }, [blur]);
 
   const style: CSSProperties = {
     ...(delay ? { transitionDelay: `${delay}ms` } : {}),

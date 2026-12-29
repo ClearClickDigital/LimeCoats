@@ -1,17 +1,16 @@
+"use client";
+
+import { Facebook, Instagram, Linkedin, Mail, MapPin, Phone } from "lucide-react";
+import Link from "next/link";
 import { useCallback, useState } from "react";
+import { useSectionHref } from "@/lib/section-link";
 import { contact, navLinks, socials } from "@/lib/site-content";
-import ctaFooter from "@/assets/cta-footer.webp";
 import { BrandMark } from "./Brand";
 import { CornerButton } from "./CornerButton";
 import { Reveal } from "./Reveal";
-import {
-  MapPin,
-  Phone,
-  Mail,
-  Instagram,
-  Facebook,
-  Linkedin,
-} from "lucide-react";
+
+// Optimised copy of the original src/assets/cta-footer.webp (served from public/).
+const ctaFooter = "/assets/cta-footer.webp";
 
 function PinterestIcon() {
   return (
@@ -32,8 +31,6 @@ function PinterestIcon() {
     </svg>
   );
 }
-
-import { useSectionHref } from "@/lib/section-link";
 
 const dummyLinks = ["Catalogue", "Care guide", "Privacy"];
 
@@ -62,24 +59,22 @@ export function SiteFooter() {
     const next: Partial<FormState> = {};
     if (!form.name.trim()) next.name = "Name is required";
     if (!form.email.trim()) next.email = "Email is required";
-    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email))
-      next.email = "Enter a valid email";
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) next.email = "Enter a valid email";
     if (!form.message.trim()) next.message = "Message is required";
     setErrors(next);
     return Object.keys(next).length === 0;
   }, [form]);
 
   const handleChange =
-    (field: keyof FormState) =>
-      (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-        setForm((p) => ({ ...p, [field]: e.target.value }));
-        if (errors[field])
-          setErrors((p) => {
-            const n = { ...p };
-            delete n[field];
-            return n;
-          });
-      };
+    (field: keyof FormState) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+      setForm((p) => ({ ...p, [field]: e.target.value }));
+      if (errors[field])
+        setErrors((p) => {
+          const n = { ...p };
+          delete n[field];
+          return n;
+        });
+    };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -140,9 +135,7 @@ export function SiteFooter() {
                   <p className="text-[0.7rem] font-medium uppercase tracking-[0.32em] text-olive-soft">
                     Speak to
                   </p>
-                  <p className="mt-1 text-base font-light text-cream/90">
-                    {contact.person}
-                  </p>
+                  <p className="mt-1 text-base font-light text-cream/90">{contact.person}</p>
                   <a
                     href={contact.phoneHref}
                     className="mt-1 block text-base text-olive-soft underline-offset-8 hover:underline"
@@ -198,9 +191,7 @@ export function SiteFooter() {
                 className="min-w-0 w-full rounded bg-ink/40 border border-cream/20 px-3 py-2 text-cream placeholder-cream/50 focus:outline-none focus:ring-2 focus:ring-olive-soft transition-colors"
                 placeholder="Your name"
               />
-              {errors.name && (
-                <p className="mt-1 text-xs text-red-400">{errors.name}</p>
-              )}
+              {errors.name && <p className="mt-1 text-xs text-red-400">{errors.name}</p>}
             </div>
             <div>
               <label className="block text-[0.7rem] uppercase tracking-[0.24em] text-olive-soft mb-0.5">
@@ -214,9 +205,7 @@ export function SiteFooter() {
                 className="min-w-0 w-full rounded bg-ink/40 border border-cream/20 px-3 py-2 text-cream placeholder-cream/50 focus:outline-none focus:ring-2 focus:ring-olive-soft transition-colors"
                 placeholder="you@example.com"
               />
-              {errors.email && (
-                <p className="mt-1 text-xs text-red-400">{errors.email}</p>
-              )}
+              {errors.email && <p className="mt-1 text-xs text-red-400">{errors.email}</p>}
             </div>
             <div>
               <label className="block text-[0.7rem] uppercase tracking-[0.24em] text-olive-soft mb-0.5">
@@ -242,16 +231,13 @@ export function SiteFooter() {
                 className="min-w-0 w-full rounded bg-ink/40 border border-cream/20 px-3 py-2 text-cream placeholder-cream/50 focus:outline-none focus:ring-2 focus:ring-olive-soft transition-colors"
                 placeholder="What would you like to discuss?"
               />
-              {errors.message && (
-                <p className="mt-1 text-xs text-red-400">{errors.message}</p>
-              )}
+              {errors.message && <p className="mt-1 text-xs text-red-400">{errors.message}</p>}
             </div>
             <div className="mt-2">
               {submitted ? (
                 <p className="text-sm text-cream/90">
-                  Your email client should open with a pre-filled message. Press
-                  Send to send it. A form service is needed for direct
-                  submission from this site.
+                  Your email client should open with a pre-filled message. Press Send to send it. A
+                  form service is needed for direct submission from this site.
                 </p>
               ) : (
                 <div className="px-2">
@@ -272,18 +258,14 @@ export function SiteFooter() {
             className="flex flex-wrap gap-x-8 gap-y-3 text-[0.7rem] uppercase tracking-[0.22em] text-cream/70"
           >
             {navLinks.slice(0, 4).map((link) => (
-              <a
-                key={link.href}
-                href={href(link.href)}
-                className="hover:text-cream"
-              >
+              <Link key={link.href} href={href(link.href)} className="hover:text-cream">
                 {link.label}
-              </a>
+              </Link>
             ))}
             {dummyLinks.map((label) => (
-              <a key={label} href={href("#top")} className="hover:text-cream">
+              <Link key={label} href={href("#top")} className="hover:text-cream">
                 {label}
-              </a>
+              </Link>
             ))}
           </nav>
           <p className="text-xs text-cream/55">
@@ -323,10 +305,9 @@ function SocialLink({
       target={external ? "_blank" : undefined}
       rel={external ? "noopener noreferrer" : undefined}
       aria-label={clickable ? label : undefined}
-      className={`flex h-11 w-11 items-center justify-center rounded-full border border-cream/40 transition-colors ${clickable
-          ? "hover:border-olive hover:bg-olive"
-          : "opacity-50 pointer-events-none"
-        }`}
+      className={`flex h-11 w-11 items-center justify-center rounded-full border border-cream/40 transition-colors ${
+        clickable ? "hover:border-olive hover:bg-olive" : "opacity-50 pointer-events-none"
+      }`}
     >
       {icon}
     </a>

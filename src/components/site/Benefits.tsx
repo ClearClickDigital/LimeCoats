@@ -1,7 +1,9 @@
 import { benefits, type BenefitKey } from "@/lib/site-content";
 import { Reveal } from "./Reveal";
 import { SectionLabel } from "./Brand";
-import silk from "@/assets/silver-silk.jpg";
+
+// Optimised copy of the original src/assets/silver-silk.jpg (used as a CSS background).
+const silk = "/assets/silver-silk.webp";
 
 type ExtraKey = "toxinFree" | "mineral" | "antibacterial" | "organic";
 
@@ -97,22 +99,14 @@ function Diagram({ kind }: { kind: BenefitKey | ExtraKey }) {
       <svg {...common}>
         <path d="M20 104 H140" />
         <path className="bx bx-settle" d="M34 104 L42 82 L68 78 L78 104 Z" />
-        <path
-          className="bx bx-settle"
-          style={delay(0.3)}
-          d="M82 104 L90 76 L116 82 L126 104 Z"
-        />
+        <path className="bx bx-settle" style={delay(0.3)} d="M82 104 L90 76 L116 82 L126 104 Z" />
         <path
           className="bx bx-settle text-olive-deep"
           stroke="currentColor"
           style={delay(0.7)}
           d="M56 76 L68 48 L90 44 L104 74 L80 78 Z"
         />
-        <path
-          className="bx bx-settle"
-          style={delay(1.1)}
-          d="M70 42 L80 20 L94 40 Z"
-        />
+        <path className="bx bx-settle" style={delay(1.1)} d="M70 42 L80 20 L94 40 Z" />
       </svg>
     );
   }
@@ -125,13 +119,7 @@ function Diagram({ kind }: { kind: BenefitKey | ExtraKey }) {
     ];
     return (
       <svg {...common}>
-        <circle
-          cx="80"
-          cy="60"
-          r="28"
-          className="text-olive-deep"
-          stroke="currentColor"
-        />
+        <circle cx="80" cy="60" r="28" className="text-olive-deep" stroke="currentColor" />
         <circle cx="80" cy="60" r="36" opacity="0.5" className="bx bx-pulse" />
         <text
           x="80"
@@ -170,11 +158,7 @@ function Diagram({ kind }: { kind: BenefitKey | ExtraKey }) {
       <svg {...common}>
         <path d="M28 100 H132" />
         <path d="M58 100 C 64 86, 96 86, 102 100" opacity="0.5" />
-        <path
-          className="bx-draw"
-          pathLength={1}
-          d="M80 90 C 78 72, 84 58, 80 40"
-        />
+        <path className="bx-draw" pathLength={1} d="M80 90 C 78 72, 84 58, 80 40" />
         <path
           className="bx bx-grow text-olive-deep"
           stroke="currentColor"
@@ -269,24 +253,10 @@ function Diagram({ kind }: { kind: BenefitKey | ExtraKey }) {
         {[46, 78, 110].map((x) => (
           <path key={x} d={`M${x} 76 V98`} opacity="0.5" />
         ))}
-        <text
-          x="16"
-          y="30"
-          fontSize="8"
-          stroke="none"
-          fill="currentColor"
-          letterSpacing="2"
-        >
+        <text x="16" y="30" fontSize="8" stroke="none" fill="currentColor" letterSpacing="2">
           LIME
         </text>
-        <text
-          x="16"
-          y="98"
-          fontSize="8"
-          stroke="none"
-          fill="currentColor"
-          letterSpacing="2"
-        >
+        <text x="16" y="98" fontSize="8" stroke="none" fill="currentColor" letterSpacing="2">
           WALL
         </text>
       </svg>
@@ -347,10 +317,9 @@ export function Benefits() {
               <em className="text-olive-deep md:pl-[1.4em]">build smarter.</em>
             </h2>
             <p className="text-sm italic text-foreground/85 leading-[1.2] md:max-w-[30ch] text-right md:text-left">
-              Lime plaster has been used for thousands of years, from ancient
-              Roman aqueducts to Renaissance frescoes. Lime absorbs CO₂ as it
-              cures and is naturally antibacterial, breathable, and free of VOCs
-              — the healthiest choice for your home and the planet.
+              Lime plaster has been used for thousands of years, from ancient Roman aqueducts to
+              Renaissance frescoes. Lime absorbs CO₂ as it cures and is naturally antibacterial,
+              breathable, and free of VOCs — the healthiest choice for your home and the planet.
             </p>
           </div>
         </Reveal>
@@ -370,9 +339,7 @@ export function Benefits() {
                   >
                     {benefit.title}
                   </h3>
-                  <p className="text-[12px] leading-[1.2] text-foreground/85">
-                    {benefit.text}
-                  </p>
+                  <p className="text-[12px] leading-[1.2] text-foreground/85">{benefit.text}</p>
                 </div>
               </Reveal>
             </li>

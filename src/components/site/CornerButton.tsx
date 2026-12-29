@@ -1,4 +1,5 @@
-import type { ComponentPropsWithoutRef, ReactNode } from "react";
+import Link from "next/link";
+import type { ComponentProps, ComponentPropsWithoutRef, ReactNode } from "react";
 import { CornerArt } from "./CornerArt";
 
 const base =
@@ -13,8 +14,7 @@ const compactLightBase =
 type Size = { size?: "default" | "compact" };
 type Tone = { light?: boolean };
 type AsSpan = { as?: "span" };
-type AnchorProps = ComponentPropsWithoutRef<"a"> & { href: string } & Size &
-  Tone;
+type AnchorProps = ComponentPropsWithoutRef<"a"> & { href: string } & Size & Tone;
 type ButtonProps = ComponentPropsWithoutRef<"button"> & {
   href?: undefined;
 } & Size &
@@ -32,10 +32,7 @@ export function CornerButton(props: AnchorProps | ButtonProps | SpanProps) {
         className={`-scale-x-100 ${compact ? "-right-1 -top-1" : "-right-2 -top-2"}`}
       />
       <span className="grid place-items-center">
-        <span
-          aria-hidden="true"
-          className="invisible col-start-1 row-start-1 tracking-[0.36em]"
-        >
+        <span aria-hidden="true" className="invisible col-start-1 row-start-1 tracking-[0.36em]">
           {children}
         </span>
         <span className="col-start-1 row-start-1 tracking-[0.26em] transition-[letter-spacing] duration-500 ease-out group-hover:tracking-[0.36em] group-focus-visible:tracking-[0.36em] motion-reduce:transition-none">
@@ -54,15 +51,22 @@ export function CornerButton(props: AnchorProps | ButtonProps | SpanProps) {
   };
 
   if ((props as AnchorProps).href !== undefined) {
-    const {
-      className,
-      children,
-      size: _size,
-      light: _light,
-      ...rest
-    } = props as AnchorProps;
+    const { className, children, size: _size, light: _light, href, ...rest } = props as AnchorProps;
+    // Internal links (routes and in-page anchors) go through next/link so
+    // client-side navigation and hash scrolling work; tel:, mailto: and
+    // external URLs stay plain anchors.
+    if (href.startsWith("/") || href.startsWith("#")) {
+      // Anchor props and Link props are structurally compatible at runtime; the
+      // cast keeps `exactOptionalPropertyTypes` happy with React's handler types.
+      const linkProps = { href, ...rest } as ComponentProps<typeof Link>;
+      return (
+        <Link {...linkProps} className={cls(className)}>
+          {inner(children)}
+        </Link>
+      );
+    }
     return (
-      <a {...rest} className={cls(className)}>
+      <a href={href} {...rest} className={cls(className)}>
         {inner(children)}
       </a>
     );

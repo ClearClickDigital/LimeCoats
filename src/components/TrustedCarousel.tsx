@@ -1,4 +1,7 @@
-import { useState } from "react";
+"use client";
+
+import Image from "next/image";
+import { useState, type CSSProperties } from "react";
 import { projects } from "@/lib/site-content";
 import { Lightbox } from "@/components/site/Lightbox";
 
@@ -24,27 +27,19 @@ export function TrustedCarousel() {
   if (!items.length) return null;
 
   // Repeat short lists so one half is always wider than the screen.
-  const half = Array.from(
-    { length: Math.ceil(12 / items.length) },
-    () => items,
-  ).flat();
+  const half = Array.from({ length: Math.ceil(12 / items.length) }, () => items).flat();
 
   return (
     <section aria-label="Trusted by" className="bg-background pt-6 md:pt-8">
       <style>{css}</style>
       <div className="mb-8 text-center">
-        <p className="text-[0.7rem] uppercase tracking-[0.32em] text-olive-deep">
-          Trusted by
-        </p>
+        <p className="text-[0.7rem] uppercase tracking-[0.32em] text-olive-deep">Trusted by</p>
         <h2 className="mt-3 font-display text-[clamp(2rem,3vw,2.5rem)] font-light">
           Spaces we have <em className="text-olive-deep">finished</em>
         </h2>
       </div>
       <div className={`tc-wrap overflow-hidden ${open ? "tc-paused" : ""}`}>
-        <div
-          className="tc-track"
-          style={{ "--tc-time": `${half.length * 5}s` } as React.CSSProperties}
-        >
+        <div className="tc-track" style={{ "--tc-time": `${half.length * 5}s` } as CSSProperties}>
           {[...half, ...half].map((p, i) => {
             const copy = i >= items.length;
             return (
@@ -63,20 +58,19 @@ export function TrustedCarousel() {
                 }}
                 className={`tc-card group cursor-pointer outline-none ${copy ? "tc-copy" : ""}`}
               >
-                <img
-                  src={p.images[0]}
+                <Image
+                  src={p.images[0] ?? ""}
                   alt={copy ? "" : p.title}
+                  fill
+                  sizes="(max-width: 640px) 240px, 320px"
+                  quality={80}
                   decoding="async"
-                  className="h-full w-full object-cover"
+                  className="object-cover"
                 />
                 <figcaption className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-ink/70 px-20 text-center text-cream opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus:opacity-100 max-sm:px-14">
-                  <span className="font-display text-2xl leading-tight">
-                    {p.title}
-                  </span>
+                  <span className="font-display text-2xl leading-tight">{p.title}</span>
                   {p.info && (
-                    <span className="text-[0.65rem] uppercase tracking-[0.2em]">
-                      {p.info}
-                    </span>
+                    <span className="text-[0.65rem] uppercase tracking-[0.2em]">{p.info}</span>
                   )}
                 </figcaption>
               </figure>

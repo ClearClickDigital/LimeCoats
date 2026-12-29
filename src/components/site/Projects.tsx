@@ -1,10 +1,15 @@
+"use client";
+
+import Image from "next/image";
 import { useState } from "react";
 import { projects } from "@/lib/site-content";
-import lines from "@/assets/project-lines.png";
 import { Reveal } from "./Reveal";
 import { SectionLabel } from "./Brand";
 import { CornerButton } from "./CornerButton";
 import { Lightbox } from "./Lightbox";
+
+// Optimised copy of the original src/assets/project-lines.png (used as a CSS mask).
+const lines = "/assets/project-lines.png";
 
 export function Projects() {
   const [open, setOpen] = useState<(typeof projects)[number] | null>(null);
@@ -15,10 +20,7 @@ export function Projects() {
       id="projects"
       className="relative isolate overflow-hidden plaster-grain bg-background py-12 md:py-16"
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10"
-      >
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
         {["top-0", "bottom-0"].map((position) => (
           <div
             key={position}
@@ -52,8 +54,8 @@ export function Projects() {
             </h2>
           </div>
           <p className="text-sm leading-[1.2] text-muted-foreground lg:col-span-3 lg:col-start-10 lg:mt-14">
-            A selection of the clients and sites Limecoats has worked on, from
-            Juhu bungalows to villas in Karjat and Khandala.
+            A selection of the clients and sites Limecoats has worked on, from Juhu bungalows to
+            villas in Karjat and Khandala.
           </p>
         </Reveal>
 
@@ -63,11 +65,13 @@ export function Projects() {
             const card = (
               <>
                 {hasImages ? (
-                  <img
-                    src={project.images[0]}
+                  <Image
+                    src={project.images[0]!}
                     alt={project.title}
+                    fill
+                    sizes="(min-width: 1024px) 20rem, (min-width: 640px) 45vw, 92vw"
                     loading="lazy"
-                    className="h-full w-full object-cover transition-transform duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-safe:group-hover:scale-[1.06] motion-safe:group-focus-visible:scale-[1.06]"
+                    className="object-cover transition-transform duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-safe:group-hover:scale-[1.06] motion-safe:group-focus-visible:scale-[1.06]"
                   />
                 ) : (
                   <div
@@ -77,12 +81,8 @@ export function Projects() {
                     <span className="text-[0.62rem] font-medium uppercase tracking-[0.3em] text-olive-deep">
                       Placeholder
                     </span>
-                    <span className="font-display text-2xl italic">
-                      Project photo {i + 1}
-                    </span>
-                    <span className="text-xs text-muted-foreground">
-                      To be supplied
-                    </span>
+                    <span className="font-display text-2xl italic">Project photo {i + 1}</span>
+                    <span className="text-xs text-muted-foreground">To be supplied</span>
                   </div>
                 )}
                 <div className="absolute inset-0 bg-black/55 opacity-0 transition-opacity duration-500 ease-out group-hover:opacity-100 group-focus-visible:opacity-100 [@media(hover:none)]:opacity-60" />

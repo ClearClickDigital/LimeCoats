@@ -1,3 +1,5 @@
+"use client";
+
 import { useCallback, useEffect, useRef, useState } from "react";
 import { type TouchEvent as ReactTouchEvent } from "react";
 import { testimonials } from "@/lib/site-content";
@@ -42,14 +44,16 @@ export function Testimonials() {
     return () => dialog.removeEventListener("close", onClose);
   }, []);
 
-  let touchStartX = 0;
+  // Stored in a ref (instead of a render-scoped `let`) so the handlers can
+  // share it without mutating a value captured during render.
+  const touchStartX = useRef(0);
   const onTouchStart = (e: ReactTouchEvent<HTMLDivElement>) => {
-    touchStartX = e.touches[0]!.clientX;
+    touchStartX.current = e.touches[0]!.clientX;
   };
   const onTouchEnd = (e: ReactTouchEvent<HTMLDivElement>) => {
     const endX = e.changedTouches[0]?.clientX;
     if (endX === undefined) return;
-    const diff = touchStartX - endX;
+    const diff = touchStartX.current - endX;
     if (Math.abs(diff) > 40) {
       if (diff > 0) next();
       else prev();
@@ -119,15 +123,11 @@ export function Testimonials() {
                     </button>
                   </div>
                   <div className="lg:col-start-1 lg:row-start-1">
-                    <h3 className="font-display text-3xl text-foreground">
-                      {t.title}
-                    </h3>
+                    <h3 className="font-display text-3xl text-foreground">{t.title}</h3>
                     <blockquote className="mt-4 max-w-2xl text-base leading-[1.8] text-muted-foreground">
                       {t.quote}
                     </blockquote>
-                    <p className="mt-6 font-display text-xl text-olive-deep">
-                      {t.name}
-                    </p>
+                    <p className="mt-6 font-display text-xl text-olive-deep">{t.name}</p>
                   </div>
                 </div>
               ))}
@@ -158,9 +158,7 @@ export function Testimonials() {
       <dialog
         ref={dialogRef}
         aria-label="Testimonial video"
-        onClick={(e) =>
-          e.target === e.currentTarget && dialogRef.current?.close()
-        }
+        onClick={(e) => e.target === e.currentTarget && dialogRef.current?.close()}
         className="m-auto h-[90dvh] max-h-none w-[90vw] max-w-[56rem] overflow-hidden rounded-2xl bg-neutral-900 p-0 text-white backdrop:bg-black/80"
       >
         <div className="relative flex h-full w-full items-center justify-center">

@@ -1,0 +1,6 @@
+package-lock.json
+.next
+node_modules
+public
+next-env.d.ts
+src/lib/finish-images.ts
