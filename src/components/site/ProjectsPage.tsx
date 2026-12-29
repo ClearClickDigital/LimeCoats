@@ -3,6 +3,7 @@ import { CornerButton } from "./CornerButton";
 import { Reveal } from "./Reveal";
 import { SectionLabel } from "./Brand";
 import { Lightbox } from "./Lightbox";
+import { PageBanner } from "./PageBanner";
 import { clients } from "@/lib/site-content";
 import aboutWall from "@/assets/about-niche-wall.jpg";
 
@@ -34,25 +35,16 @@ export function ProjectsPage() {
 
   return (
     <main id="projects-page">
-      <section className="relative isolate overflow-hidden bg-background">
-        <img
-          src={aboutWall}
-          alt=""
-          className="absolute inset-0 h-full w-full object-cover"
-        />
-        <div className="pointer-events-none absolute inset-0 bg-black/70" />
-        <div className="relative mx-auto flex min-h-[22rem] max-w-[100rem] flex-col justify-center px-6 pb-24 pt-24 md:px-12 md:pt-32">
-          <div className="text-olive-soft">
-            <SectionLabel index="">Our projects</SectionLabel>
-          </div>
-          <h1 className="mt-6 max-w-4xl font-display text-[clamp(2.2rem,3.6vw,3.4rem)] font-light leading-[1.08] text-cream">
+      <PageBanner
+        label="Our projects"
+        heading={
+          <>
             Our <em className="text-olive-soft">Projects</em>
-          </h1>
-          <p className="mt-6 max-w-2xl text-base leading-relaxed text-cream/85 md:text-lg">
-            A look at the walls we have finished in lime and natural minerals.
-          </p>
-        </div>
-      </section>
+          </>
+        }
+        paragraph="A look at the walls we have finished in lime and natural minerals."
+        image={aboutWall}
+      />
 
       <section className="bg-background py-16 md:py-20">
         <div className="mx-auto max-w-[100rem] px-6 md:px-12">

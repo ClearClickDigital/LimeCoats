@@ -114,6 +114,10 @@ import RichaSharma from "@/assets/TestimonialVideos/Richa Sharma.mp4";
 import SiddheshVeeraDesai from "@/assets/TestimonialVideos/Siddhesh Pandey - Veera Desai.mp4";
 import The90sProjectKalaGhoda from "@/assets/TestimonialVideos/The 90s Project - Kala Ghoda.mp4";
 import TheManochasMaladWest from "@/assets/TestimonialVideos/The Manochas - Malad West.mp4";
+import Employee1 from "@/assets/company-employees/Gemini_Generated_Image_2f44929968271340.png";
+import Employee2 from "@/assets/company-employees/Gemini_Generated_Image_2f44929968271340 (1).png";
+import Employee3 from "@/assets/company-employees/Gemini_Generated_Image_2f44929968271340 (2).png";
+import Employee4 from "@/assets/company-employees/Gemini_Generated_Image_2f44929968271340 (3).png";
 
 export const contact = {
   person: "Shruti Shah",
@@ -147,7 +151,7 @@ export const socials = {
 } as const;
 
 export const navLinks = [
-  { label: "About", href: "#about" },
+  { label: "About", href: "/about" },
   { label: "Why lime", href: "#benefits" },
   { label: "Finishes", href: "#finishes" },
   { label: "Projects", href: "#projects" },
@@ -632,3 +636,37 @@ export const testimonials = [
   name: string;
   media: { type: "image" | "video"; src: string; poster?: string };
 }[];
+
+export type Artisan = {
+  name: string;
+  role: string;
+  note: string;
+  image?: string;
+};
+
+export const artisans: Artisan[] = [
+  {
+    name: "Artisan name",
+    role: "Founder",
+    note: "Short introduction to be supplied.",
+    image: Employee1,
+  },
+  {
+    name: "Artisan name",
+    role: "Master plasterer",
+    note: "Short introduction to be supplied.",
+    image: Employee2,
+  },
+  {
+    name: "Artisan name",
+    role: "Design consultant",
+    note: "Short introduction to be supplied.",
+    image: Employee3,
+  },
+  {
+    name: "Artisan name",
+    role: "Project lead",
+    note: "Short introduction to be supplied.",
+    image: Employee4,
+  },
+];

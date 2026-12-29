@@ -5,10 +5,13 @@ export function Reveal({
   children,
   className = "",
   delay = 0,
+  blur = false,
 }: {
   children: ReactNode;
   className?: string;
   delay?: number;
+  /** Optional backdrop blur that clears on reveal (off by default). */
+  blur?: boolean;
 }) {
   const ref = useRef<HTMLDivElement>(null);
 
@@ -24,6 +27,7 @@ export function Reveal({
         for (const entry of entries) {
           if (entry.isIntersecting) {
             entry.target.classList.add("is-in");
+            if (blur) (entry.target as HTMLElement).style.filter = "";
             io.unobserve(entry.target);
           }
         }
@@ -34,7 +38,10 @@ export function Reveal({
     return () => io.disconnect();
   }, []);
 
-  const style: CSSProperties = delay ? { transitionDelay: `${delay}ms` } : {};
+  const style: CSSProperties = {
+    ...(delay ? { transitionDelay: `${delay}ms` } : {}),
+    ...(blur ? { filter: "blur(12px)" } : {}),
+  };
 
   return (
     <div ref={ref} className={`reveal ${className}`} style={style}>
