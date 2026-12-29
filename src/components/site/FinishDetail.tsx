@@ -444,11 +444,14 @@ export function FinishDetail({ name, note, images }: FinishProps) {
           <Title label="FAQs" text="Good to" accent="know" />
           <div>
             {faqs(name).map(([q, a], idx) => (
-              <details key={q} className="group mb-3 last:mb-0" open={idx === 0}>
+              <details key={q} className="group mb-3 rounded-2xl bg-background p-0 last:mb-0" open={idx === 0}>
                 <summary className="flex cursor-pointer list-none justify-between gap-4 px-5 py-3 font-display text-xl">
                   {q}<span aria-hidden="true" className="transition-transform group-open:rotate-45">+</span>
                 </summary>
-                <div className="px-5 pb-3 text-muted-foreground">{a}</div>
+                <div className="flex gap-2 px-5 pb-3 text-muted-foreground">
+                  <span aria-hidden="true" className="shrink-0 text-olive-deep">→</span>
+                  <span>{a}</span>
+                </div>
               </details>
             ))}
           </div>
