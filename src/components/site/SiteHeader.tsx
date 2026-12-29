@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 
 import { BrandMark } from "./Brand";
 import { CornerButton } from "./CornerButton";
@@ -11,7 +11,7 @@ import { useSectionHref } from "@/lib/section-link";
 /** Distance, in px, over which the header goes from clear and tall to solid and compact. */
 const SHRINK_DISTANCE = 240;
 
-export function SiteHeader() {
+export function SiteHeader({ solid = false }: { solid?: boolean }) {
   const ref = useRef<HTMLElement>(null);
   const [open, setOpen] = useState(false);
   const href = useSectionHref();
@@ -19,6 +19,10 @@ export function SiteHeader() {
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
+    if (solid) {
+      el.style.setProperty("--hp", "1");
+      return;
+    }
     let frame = 0;
     const update = () => {
       frame = 0;
@@ -34,7 +38,7 @@ export function SiteHeader() {
       window.removeEventListener("scroll", onScroll);
       if (frame) cancelAnimationFrame(frame);
     };
-  }, []);
+  }, [solid]);
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -47,6 +51,7 @@ export function SiteHeader() {
     <>
       <header
         ref={ref}
+        style={solid ? ({ "--hp": 1 } as CSSProperties) : undefined}
         className="site-header fixed inset-x-0 top-0 z-50 flex items-center text-cream"
       >
         <div className="site-container mx-auto flex w-full max-w-[100rem] items-center justify-between gap-8">
@@ -67,7 +72,7 @@ export function SiteHeader() {
               <Link
                 key={link.href}
                 href={href(link.href)}
-                className="group relative py-2 text-[0.72rem] font-medium uppercase tracking-[0.22em] text-cream/85 transition-colors hover:text-cream"
+                className="group relative whitespace-nowrap py-2 text-[0.72rem] font-medium uppercase tracking-[0.22em] text-cream/85 transition-colors hover:text-cream"
               >
                 {link.label}
                 <span className="absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 bg-olive-soft transition-transform duration-500 group-hover:scale-x-100" />

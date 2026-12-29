@@ -167,7 +167,7 @@ export function HowWeWork() {
           </h2>
         </Reveal>
 
-        <ol className="mx-auto mt-14 grid max-w-sm grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4 lg:max-w-none">
+        <ol className="mx-auto mt-14 grid max-w-[14rem] grid-cols-1 gap-4 sm:max-w-md sm:grid-cols-2 lg:max-w-[46rem] lg:grid-cols-4">
           {steps.map((step, i) => {
             const active = touchOpen === i;
             return (
@@ -199,12 +199,12 @@ export function HowWeWork() {
                     className="hww-overlay pointer-events-none absolute inset-0"
                   />
                   <div className="hww-copy absolute inset-x-0 px-6 text-center z-10 pointer-events-none">
-                    <h3 className="hww-copy-title font-display text-2xl leading-tight text-cream">
+                    <h3 className="hww-copy-title font-display text-xl leading-tight text-cream">
                       {step.title}
                     </h3>
                     <div className="hww-copy-grid">
                       <div>
-                        <p className="hww-copy-desc hww-text mt-3 text-sm leading-relaxed text-cream/90">
+                        <p className="hww-copy-desc hww-text mt-2 text-xs leading-relaxed text-cream/90">
                           {step.text}
                         </p>
                       </div>

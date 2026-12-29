@@ -258,7 +258,7 @@ export function AboutArtisans() {
           </div>
         </Reveal>
 
-        <div ref={scrollRef} className="relative mt-12 pb-8 pt-4 sm:px-6 sm:pb-10 sm:pt-6">
+        <div ref={scrollRef} className="relative mt-12 pb-6 pt-4 sm:px-6 sm:pb-8 sm:pt-6">
           <div className="relative z-10 mx-auto grid w-full grid-cols-2 gap-5 lg:grid-cols-4">
             {artisans.map((artisan, i) => (
               <ArtisanCard
@@ -275,10 +275,6 @@ export function AboutArtisans() {
           </div>
         </div>
       </div>
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-0 h-20 bg-gradient-to-t from-sand to-transparent"
-      />
     </section>
   );
 }

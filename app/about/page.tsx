@@ -51,6 +51,7 @@ export default function AboutRoute() {
             </>
           }
           description="Homes, studios and restaurants finished by hand, in Mumbai and beyond."
+          showTopFade={false}
         />
       </main>
       <SiteFooter />

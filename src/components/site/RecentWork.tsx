@@ -15,22 +15,32 @@ type RecentWorkProps = {
   label: string;
   heading: ReactNode;
   description: string;
+  showTopFade?: boolean;
 };
 
 /**
  * Shared "recent work" project grid used by both the home and About pages so
  * the cards, hover, popup and "View more projects" button stay identical.
+ * Pass showTopFade={false} on /about to drop the sand top fade (and instead
+ * mask the decorative texture/line artwork out over the top 5rem).
  */
-export function RecentWork({ label, heading, description }: RecentWorkProps) {
+export function RecentWork({ label, heading, description, showTopFade = true }: RecentWorkProps) {
   const [open, setOpen] = useState<(typeof projects)[number] | null>(null);
   const shown = projects.slice(0, 6);
 
   return (
     <section
       id="recent-work"
-      className="relative isolate overflow-hidden plaster-grain bg-background py-12 md:py-16"
+      className="relative isolate overflow-hidden plaster-grain bg-background py-14 md:py-16"
     >
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
+      <div
+        aria-hidden="true"
+        className={`pointer-events-none absolute inset-0 -z-10 ${
+          showTopFade
+            ? ""
+            : "[mask-image:linear-gradient(to_bottom,#000_0%,transparent_5rem)]"
+        }`}
+      >
         {["top-0", "bottom-0"].map((position) => (
           <div
             key={position}
@@ -51,7 +61,9 @@ export function RecentWork({ label, heading, description }: RecentWorkProps) {
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-sand to-transparent"
+        style={showTopFade ? undefined : { display: "none" }}
       />
+      {!showTopFade ? null : null}
       <div className="site-container">
         <Reveal className="grid gap-8 lg:grid-cols-12 lg:items-start">
           <div className="lg:col-span-8">

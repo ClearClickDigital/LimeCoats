@@ -88,3 +88,10 @@ export const finishImages: Record<string, string[]> = {
     "/assets/textures/SmoothConcrete/08.webp"
   ]
 };
+
+const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
+
+export function getFinishImages(name: string): string[] {
+  const folder = Object.keys(finishImages).find((key) => slug(key) === slug(name));
+  return folder ? (finishImages[folder] ?? []) : [];
+}
