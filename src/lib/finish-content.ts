@@ -12,7 +12,18 @@ export const features = [
   "Colour can be customised",
   "Sample: add a verified technical feature",
 ];
-export const bestFor = ["Living rooms", "Bedrooms", "Studios", "Feature walls"];
+export const bestFor = [
+  { name: "Living rooms", desc: "A warm, textured backdrop for everyday living." },
+  { name: "Bedrooms", desc: "Soft, matte surfaces that feel restful." },
+  { name: "Studios", desc: "Character that stands up well in photographs." },
+  { name: "Feature walls", desc: "A focal point with depth and movement." },
+];
+export const pairs = [
+  { name: "Wood", desc: "Warm grain softens the mineral surface." },
+  { name: "Brass", desc: "A quiet metallic accent against a matte wall." },
+  { name: "Stone", desc: "Natural veining that echoes the texture of lime." },
+  { name: "Linen", desc: "Soft woven fabric that keeps a room calm." },
+];
 export const shades = [
   "#e8dfcb","#d9c9a8","#c8b18a","#b3956c","#9a7b55","#7d6344","#c9c6b8","#a9a794","#8a8a72","#6f7058","#55583f","#3d412f",
   "#e3c7b4","#cfa088","#b77a5e","#955b44","#d8b766","#b8943f","#b9c4c0","#8ea09e","#647a7c","#44585f","#8b857d","#4a453f",

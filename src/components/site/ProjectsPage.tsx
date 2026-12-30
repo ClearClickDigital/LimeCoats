@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import { CornerButton } from "./CornerButton";
+import { ProjectCta } from "./ProjectCta";
 import { Reveal } from "./Reveal";
 import { SectionLabel } from "./Brand";
 import { Lightbox } from "./Lightbox";
@@ -29,7 +29,6 @@ export function ProjectsPage() {
 
   const shown = clients.filter((c) => filter === "all" || c.category === filter);
   const page = shown.slice(0, visible);
-  const remaining = shown.length - visible;
 
   const chooseFilter = (next: Filter) => {
     setFilter(next);
@@ -113,17 +112,7 @@ export function ProjectsPage() {
             })}
           </Reveal>
 
-          <div className="mt-12 flex justify-center">
-            {remaining > 0 ? (
-              <CornerButton onClick={() => setVisible((n) => n + PAGE_SIZE)}>
-                Load more
-              </CornerButton>
-            ) : (
-              <p className="text-center text-sm text-muted-foreground">
-                You have reached the end of the list.
-              </p>
-            )}
-          </div>
+          <ProjectCta />
         </div>
       </section>
 

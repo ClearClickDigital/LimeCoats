@@ -4,9 +4,11 @@ import { useRef, useState } from "react";
 import { SampleRequestForm } from "./SampleRequestForm";
 import { SectionLabel } from "./Brand";
 import { CornerButton } from "./CornerButton";
+import { CtaBanner } from "./CtaBanner";
 import { Lightbox } from "./Lightbox";
 import { Reveal } from "./Reveal";
-import { articles, attributes, bestFor, downloads, faqs, features, shades } from "@/lib/finish-content";
+import { RoomIcon } from "./RoomIcons";
+import { articles, attributes, bestFor, downloads, faqs, features, pairs, shades } from "@/lib/finish-content";
 import { projects } from "@/lib/site-content";
 
 export type FinishProps = { name: string; note: string; images: string[] };
@@ -77,7 +79,7 @@ function Tabs() {
               data-tab={t.id}
               onClick={() => setActive(t.id)}
               onKeyDown={onKeyDown}
-              className={`rounded-md px-5 py-2.5 text-sm font-medium text-cream transition-colors ${
+              className={`rounded-full px-5 py-2.5 text-sm font-medium text-cream transition-colors ${
                 on ? "bg-ink" : "bg-olive hover:bg-olive-deep"
               }`}
             >
@@ -105,45 +107,30 @@ function Tabs() {
           </div>
         )}
         {active === "best" && (
-          <ul className="flex flex-wrap gap-2">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             {bestFor.map((b) => (
-              <li key={b} className="rounded-full border border-olive px-4 py-2 text-sm">
-                {b}
-              </li>
+              <div key={b.name} className="flex items-start gap-4 rounded-lg border border-olive/25 bg-sand/60 p-5">
+                <RoomIcon name={b.name} />
+                <div>
+                  <span className="font-medium text-foreground">{b.name}</span>
+                  <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{b.desc}</p>
+                </div>
+              </div>
             ))}
-          </ul>
+          </div>
         )}
         {active === "pairs" && (
-          <ul className="mr-auto grid max-w-md grid-cols-3 gap-3 justify-start">
-            {[
-              { name: "Wood", src: "" },
-              { name: "Brass", src: "" },
-              { name: "Stone", src: "/assets/finish-stone.webp" },
-            ].map((p) => (
-              <li key={p.name} className="group relative aspect-square overflow-hidden rounded-xl">
-                {p.src ? (
-                  <img
-                    src={p.src}
-                    alt={`${p.name} pairing`}
-                    className="absolute inset-0 h-full w-full object-cover"
-                  />
-                ) : (
-                  <div
-                    aria-hidden="true"
-                    className={`absolute inset-0 ${
-                      p.name === "Wood"
-                        ? "bg-gradient-to-br from-amber-700/70 via-amber-900/80 to-amber-950"
-                        : "bg-gradient-to-br from-yellow-300/70 via-yellow-600/80 to-amber-800"
-                    }`}
-                  />
-                )}
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
-                <p className="absolute inset-x-0 bottom-3 text-center font-display text-lg text-cream">
-                  {p.name}
-                </p>
-              </li>
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            {pairs.map((p) => (
+              <div key={p.name} className="flex items-stretch overflow-hidden rounded-lg border border-olive/25 bg-sand/60 p-0">
+                <img src={`/assets/materials/${p.name.toLowerCase()}.jpg`} alt={`${p.name} texture`} className="w-24 min-h-[6rem] shrink-0 self-stretch object-cover rounded-none" />
+                <div className="flex flex-col justify-center px-3 py-2">
+                  <span className="font-medium text-foreground text-sm">{p.name}</span>
+                  <p className="mt-0.5 text-sm leading-relaxed text-muted-foreground">{p.desc}</p>
+                </div>
+              </div>
             ))}
-          </ul>
+          </div>
         )}
       </div>
     </div>
@@ -160,7 +147,6 @@ export function FinishDetail({ name, note, images }: FinishProps) {
   const pic = (i: number) => images[i % images.length] ?? images[0] ?? "";
   const activeShade = shades[shade] ?? shades[0]!;
   const featuredProjects = projects.filter((p) => p.images.length > 0).slice(0, 5);
-  const ctaBg = projects[3]?.images[0] ?? projects[0]?.images[0] ?? pic(0);
 
   return (
     <>
@@ -168,7 +154,7 @@ export function FinishDetail({ name, note, images }: FinishProps) {
       <section className="bg-background pb-16 pt-32">
         <div className="site-container grid gap-12 lg:grid-cols-2 lg:items-start">
           <div className="flex flex-col-reverse gap-4 sm:flex-row lg:sticky lg:top-28">
-            <div className="relative aspect-square w-full overflow-hidden rounded-2xl bg-sand lg:order-1">
+            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-sand lg:order-1">
               <img
                 src={pic(image)}
                 alt={`${name} finish`}
@@ -253,48 +239,37 @@ export function FinishDetail({ name, note, images }: FinishProps) {
             </div>
           </div>
 
-          <div className="relative mt-12 overflow-hidden rounded-2xl bg-ink mx-auto w-full max-w-4xl px-5 py-6 text-cream md:px-8 md:py-8">
-            <img
-              src={ctaBg}
-              alt=""
-              loading="lazy"
-              className="pointer-events-none absolute inset-0 h-full w-full object-cover"
-            />
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-gradient-to-r from-ink/65 via-ink/45 to-ink/25"
-            />
-            <div className="relative z-10 flex flex-col gap-8 [text-shadow:0_2px_12px_rgb(0_0_0/0.55)] md:flex-row md:items-center md:justify-center">
-              <div className="max-w-2xl">
-                <h3 className="font-display text-[clamp(1.8rem,3vw,2.6rem)] font-light leading-tight">
-                  Like <em className="text-olive-soft">{activeShade.name}</em>?
-                </h3>
-                <p className="mt-3 text-sm leading-[1.3] text-cream/90 md:text-base">
-                  Ask us for a hand-finished sample board of {name} tinted to {activeShade.name}.
-                  See how natural daylight and warm indoor lighting move across the mineral texture
-                  in your own space before final application.
-                </p>
+          <CtaBanner
+            chip="Your sample board"
+            heading={
+              <>
+                Like <em className="font-italic text-[#5c5724]">{activeShade.name}</em>?
+              </>
+            }
+            text={
+              <>
+                See {name} in {activeShade.name}, in your own light,
+                <span className="block">before we begin.</span>
+              </>
+            }
+            buttonLabel="Request a sample"
+            buttonHref="#contact"
+            imageCircle={
+              <div className="order-first md:order-auto relative isolate overflow-hidden rounded-t-full rounded-b-lg border-[3px] border-[#fbf9ea] shadow-[0_10px_22px_rgb(61_47_18/0.2)] h-36 w-24 md:h-44 md:w-32 -mt-[3rem] md:-mt-0 group-hover:scale-[1.08] transition-transform duration-300">
+                <img
+                  src={pic(0)}
+                  alt=""
+                  loading="lazy"
+                  className="h-full w-full object-cover"
+                />
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 mix-blend-color"
+                  style={{ background: activeShade.hex }}
+                />
               </div>
-              <div className="flex shrink-0 flex-col items-center gap-5 [text-shadow:none]">
-                <div className="relative isolate h-24 w-24 overflow-hidden rounded-full border border-cream/35 shadow-[0_10px_28px_rgb(0_0_0/0.45)]">
-                  <img
-                    src={pic(0)}
-                    alt=""
-                    loading="lazy"
-                    className="h-full w-full object-cover"
-                  />
-                  <div
-                    aria-hidden="true"
-                    className="absolute inset-0 mix-blend-color"
-                    style={{ background: activeShade.hex }}
-                  />
-                </div>
-                <CornerButton size="compact" light href="#contact" className="text-cream">
-                  Request a sample
-                </CornerButton>
-              </div>
-            </div>
-          </div>
+            }
+          />
         </div>
       </section>
 

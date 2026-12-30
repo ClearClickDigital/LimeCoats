@@ -591,7 +591,7 @@ export const navLinks = [
   { label: "Projects", href: "/projects" },
   { label: "Partnership", href: "/partnership" },
   { label: "About", href: "/about" },
-  { label: "Contact", href: "#contact" },
+  { label: "Contact", href: "/contact" },
 ] as const;
 
 export const reels = [

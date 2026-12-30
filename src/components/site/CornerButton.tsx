@@ -35,7 +35,7 @@ export function CornerButton(props: AnchorProps | ButtonProps | SpanProps) {
         <span aria-hidden="true" className="invisible col-start-1 row-start-1 tracking-[0.36em]">
           {children}
         </span>
-        <span className="col-start-1 row-start-1 tracking-[0.26em] transition-[letter-spacing] duration-500 ease-out group-hover:tracking-[0.36em] group-focus-visible:tracking-[0.36em] motion-reduce:transition-none">
+        <span className="col-start-1 row-start-1 tracking-[0.26em] transition-[letter-spacing] duration-500 ease-out hover:tracking-[0.36em] focus-visible:tracking-[0.36em] motion-reduce:transition-none">
           {children}
         </span>
       </span>

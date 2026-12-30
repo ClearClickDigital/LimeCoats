@@ -38,7 +38,7 @@ const Icon = ({ icon }: { icon: React.ReactNode }) => (
   <span className="text-olive-soft shrink-0 mt-0.5">{icon}</span>
 );
 
-export function SiteFooter() {
+export function SiteFooter({ hideContactBlock = false }: { hideContactBlock?: boolean } = {}) {
   const href = useSectionHref();
   type FormState = {
     name: string;
@@ -89,167 +89,169 @@ export function SiteFooter() {
 
   return (
     <footer id="contact" className="overflow-hidden bg-ink text-cream">
-      <Reveal className="grid lg:grid-cols-[minmax(0,5fr)_minmax(0,3fr)] gap-0">
-        <div
-          className="relative bg-cover bg-center"
-          style={{ backgroundImage: `url(${ctaFooter})` }}
-        >
-          <div className="pointer-events-none absolute inset-0 bg-black/65" />
-          <div className="relative pl-(--gutter) pr-6 md:pr-12 py-12 md:py-16 flex h-full flex-col">
-            <p className="text-[0.7rem] font-medium uppercase tracking-[0.32em] text-olive-soft">
-              Our Experience Centre
-            </p>
-            <h2 className="mt-6 font-display text-[clamp(2rem,3.5vw,3.25rem)] font-light leading-[0.95] tracking-[-0.015em] text-cream">
-              Come and <em className="text-olive-soft">touch the walls.</em>
-            </h2>
-            <div className="mt-8 grid gap-8 md:grid-cols-2 md:max-w-3xl">
-              <div className="flex flex-col gap-6">
-                <div className="flex items-start gap-4">
-                  <Icon icon={<MapPin size={18} strokeWidth={1.5} />} />
-                  <address className="text-base font-light leading-snug text-cream/90 not-italic">
-                    {contact.addressLines.map((line, i) => (
-                      <span key={i} className="block">
-                        {line}
-                      </span>
-                    ))}
-                  </address>
+      {!hideContactBlock && (
+        <Reveal className="grid lg:grid-cols-[minmax(0,5fr)_minmax(0,3fr)] gap-0">
+          <div
+            className="relative bg-cover bg-center"
+            style={{ backgroundImage: `url(${ctaFooter})` }}
+          >
+            <div className="pointer-events-none absolute inset-0 bg-black/65" />
+            <div className="relative pl-(--gutter) pr-6 md:pr-12 py-12 md:py-16 flex h-full flex-col">
+              <p className="text-[0.7rem] font-medium uppercase tracking-[0.32em] text-olive-soft">
+                Our Experience Centre
+              </p>
+              <h2 className="mt-6 font-display text-[clamp(2rem,3.5vw,3.25rem)] font-light leading-[0.95] tracking-[-0.015em] text-cream">
+                Come and <em className="text-olive-soft">touch the walls.</em>
+              </h2>
+              <div className="mt-8 grid gap-8 md:grid-cols-2 md:max-w-3xl">
+                <div className="flex flex-col gap-6">
+                  <div className="flex items-start gap-4">
+                    <Icon icon={<MapPin size={18} strokeWidth={1.5} />} />
+                    <address className="text-base font-light leading-snug text-cream/90 not-italic">
+                      {contact.addressLines.map((line, i) => (
+                        <span key={i} className="block">
+                          {line}
+                        </span>
+                      ))}
+                    </address>
+                  </div>
+                  <div className="flex items-start gap-4">
+                    <Icon icon={<Mail size={18} strokeWidth={1.5} />} />
+                    <div>
+                      <p className="text-[0.7rem] font-medium uppercase tracking-[0.32em] text-olive-soft">
+                        Write to
+                      </p>
+                      <a
+                        href={`mailto:${contact.email}`}
+                        className="mt-1 block text-base text-cream/90 underline-offset-8 hover:underline not-italic"
+                      >
+                        {contact.email}
+                      </a>
+                    </div>
+                  </div>
                 </div>
                 <div className="flex items-start gap-4">
-                  <Icon icon={<Mail size={18} strokeWidth={1.5} />} />
+                  <Icon icon={<Phone size={18} strokeWidth={1.5} />} />
                   <div>
                     <p className="text-[0.7rem] font-medium uppercase tracking-[0.32em] text-olive-soft">
-                      Write to
+                      Speak to
                     </p>
+                    <p className="mt-1 text-base font-light text-cream/90">{contact.person}</p>
                     <a
-                      href={`mailto:${contact.email}`}
-                      className="mt-1 block text-base text-cream/90 underline-offset-8 hover:underline not-italic"
+                      href={contact.phoneHref}
+                      className="mt-1 block text-base text-olive-soft underline-offset-8 hover:underline"
                     >
-                      {contact.email}
+                      {contact.phoneDisplay}
                     </a>
                   </div>
                 </div>
               </div>
-              <div className="flex items-start gap-4">
-                <Icon icon={<Phone size={18} strokeWidth={1.5} />} />
-                <div>
-                  <p className="text-[0.7rem] font-medium uppercase tracking-[0.32em] text-olive-soft">
-                    Speak to
-                  </p>
-                  <p className="mt-1 text-base font-light text-cream/90">{contact.person}</p>
-                  <a
-                    href={contact.phoneHref}
-                    className="mt-1 block text-base text-olive-soft underline-offset-8 hover:underline"
-                  >
-                    {contact.phoneDisplay}
-                  </a>
+              <div className="mt-auto pt-12 lg:mb-0">
+                <p className="text-base text-cream/90">Follow the craft</p>
+                <div className="mt-4 flex flex-wrap gap-3">
+                  <SocialLink
+                    href={socials.facebook.href}
+                    label={socials.facebook.label}
+                    icon={<Facebook size={20} strokeWidth={1.5} />}
+                    external
+                  />
+                  <SocialLink
+                    href={socials.instagram.href}
+                    label={socials.instagram.label}
+                    icon={<Instagram size={20} strokeWidth={1.5} />}
+                    external
+                  />
+                  <SocialLink
+                    href={socials.linkedin.href}
+                    label={socials.linkedin.label}
+                    icon={<Linkedin size={20} strokeWidth={1.5} />}
+                    external
+                  />
+                  <SocialLink
+                    href={socials.pinterest.href}
+                    label={socials.pinterest.label}
+                    icon={<PinterestIcon />}
+                    external
+                  />
                 </div>
               </div>
             </div>
-            <div className="mt-auto pt-12 lg:mb-0">
-              <p className="text-base text-cream/90">Follow the craft</p>
-              <div className="mt-4 flex flex-wrap gap-3">
-                <SocialLink
-                  href={socials.facebook.href}
-                  label={socials.facebook.label}
-                  icon={<Facebook size={20} strokeWidth={1.5} />}
-                  external
+          </div>
+
+          <div className="flex flex-col justify-center bg-ink pl-(--gutter) pr-(--gutter) lg:pl-12 py-12 md:py-16">
+            <form onSubmit={handleSubmit} className="space-y-5 w-full">
+              <div>
+                <label className="block text-[0.7rem] uppercase tracking-[0.24em] text-olive-soft mb-0.5">
+                  Name
+                </label>
+                <input
+                  type="text"
+                  required
+                  value={form.name}
+                  onChange={handleChange("name")}
+                  className="min-w-0 w-full rounded bg-ink/40 border border-cream/20 px-3 py-2 text-cream placeholder-cream/50 focus:outline-none focus:ring-2 focus:ring-olive-soft transition-colors"
+                  placeholder="Your name"
                 />
-                <SocialLink
-                  href={socials.instagram.href}
-                  label={socials.instagram.label}
-                  icon={<Instagram size={20} strokeWidth={1.5} />}
-                  external
+                {errors.name && <p className="mt-1 text-xs text-red-400">{errors.name}</p>}
+              </div>
+              <div>
+                <label className="block text-[0.7rem] uppercase tracking-[0.24em] text-olive-soft mb-0.5">
+                  Email
+                </label>
+                <input
+                  type="email"
+                  required
+                  value={form.email}
+                  onChange={handleChange("email")}
+                  className="min-w-0 w-full rounded bg-ink/40 border border-cream/20 px-3 py-2 text-cream placeholder-cream/50 focus:outline-none focus:ring-2 focus:ring-olive-soft transition-colors"
+                  placeholder="you@example.com"
                 />
-                <SocialLink
-                  href={socials.linkedin.href}
-                  label={socials.linkedin.label}
-                  icon={<Linkedin size={20} strokeWidth={1.5} />}
-                  external
-                />
-                <SocialLink
-                  href={socials.pinterest.href}
-                  label={socials.pinterest.label}
-                  icon={<PinterestIcon />}
-                  external
+                {errors.email && <p className="mt-1 text-xs text-red-400">{errors.email}</p>}
+              </div>
+              <div>
+                <label className="block text-[0.7rem] uppercase tracking-[0.24em] text-olive-soft mb-0.5">
+                  Phone number
+                </label>
+                <input
+                  type="tel"
+                  value={form.phone}
+                  onChange={handleChange("phone")}
+                  className="min-w-0 w-full rounded bg-ink/40 border border-cream/20 px-3 py-2 text-cream placeholder-cream/50 focus:outline-none focus:ring-2 focus:ring-olive-soft transition-colors"
+                  placeholder="+91 98765 43210"
                 />
               </div>
-            </div>
-          </div>
-        </div>
-
-        <div className="flex flex-col justify-center bg-ink pl-(--gutter) pr-(--gutter) lg:pl-12 py-12 md:py-16">
-          <form onSubmit={handleSubmit} className="space-y-5 w-full">
-            <div>
-              <label className="block text-[0.7rem] uppercase tracking-[0.24em] text-olive-soft mb-0.5">
-                Name
-              </label>
-              <input
-                type="text"
-                required
-                value={form.name}
-                onChange={handleChange("name")}
-                className="min-w-0 w-full rounded bg-ink/40 border border-cream/20 px-3 py-2 text-cream placeholder-cream/50 focus:outline-none focus:ring-2 focus:ring-olive-soft transition-colors"
-                placeholder="Your name"
-              />
-              {errors.name && <p className="mt-1 text-xs text-red-400">{errors.name}</p>}
-            </div>
-            <div>
-              <label className="block text-[0.7rem] uppercase tracking-[0.24em] text-olive-soft mb-0.5">
-                Email
-              </label>
-              <input
-                type="email"
-                required
-                value={form.email}
-                onChange={handleChange("email")}
-                className="min-w-0 w-full rounded bg-ink/40 border border-cream/20 px-3 py-2 text-cream placeholder-cream/50 focus:outline-none focus:ring-2 focus:ring-olive-soft transition-colors"
-                placeholder="you@example.com"
-              />
-              {errors.email && <p className="mt-1 text-xs text-red-400">{errors.email}</p>}
-            </div>
-            <div>
-              <label className="block text-[0.7rem] uppercase tracking-[0.24em] text-olive-soft mb-0.5">
-                Phone number
-              </label>
-              <input
-                type="tel"
-                value={form.phone}
-                onChange={handleChange("phone")}
-                className="min-w-0 w-full rounded bg-ink/40 border border-cream/20 px-3 py-2 text-cream placeholder-cream/50 focus:outline-none focus:ring-2 focus:ring-olive-soft transition-colors"
-                placeholder="+91 98765 43210"
-              />
-            </div>
-            <div>
-              <label className="block text-[0.7rem] uppercase tracking-[0.24em] text-olive-soft mb-0.5">
-                Enquiry message
-              </label>
-              <textarea
-                required
-                value={form.message}
-                onChange={handleChange("message")}
-                rows={4}
-                className="min-w-0 w-full rounded bg-ink/40 border border-cream/20 px-3 py-2 text-cream placeholder-cream/50 focus:outline-none focus:ring-2 focus:ring-olive-soft transition-colors"
-                placeholder="What would you like to discuss?"
-              />
-              {errors.message && <p className="mt-1 text-xs text-red-400">{errors.message}</p>}
-            </div>
-            <div className="mt-2">
-              {submitted ? (
-                <p className="text-sm text-cream/90">
-                  Your email client should open with a pre-filled message. Press Send to send it. A
-                  form service is needed for direct submission from this site.
-                </p>
-) : (
+              <div>
+                <label className="block text-[0.7rem] uppercase tracking-[0.24em] text-olive-soft mb-0.5">
+                  Enquiry message
+                </label>
+                <textarea
+                  required
+                  value={form.message}
+                  onChange={handleChange("message")}
+                  rows={4}
+                  className="min-w-0 w-full rounded bg-ink/40 border border-cream/20 px-3 py-2 text-cream placeholder-cream/50 focus:outline-none focus:ring-2 focus:ring-olive-soft transition-colors"
+                  placeholder="What would you like to discuss?"
+                />
+                {errors.message && <p className="mt-1 text-xs text-red-400">{errors.message}</p>}
+              </div>
+              <div className="mt-2">
+                {submitted ? (
+                  <p className="text-sm text-cream/90">
+                    Your email client should open with a pre-filled message. Press Send to send it. A
+                    form service is needed for direct submission from this site.
+                  </p>
+                ) : (
                   <div className="px-2">
                     <CornerButton type="submit" className="w-full">
                       Send enquiry
                     </CornerButton>
                   </div>
                 )}
-            </div>
-          </form>
-        </div>
-      </Reveal>
+              </div>
+            </form>
+          </div>
+        </Reveal>
+      )}
 
       <div className="site-container">
         <div className="mt-0 flex flex-col gap-8 border-t border-cream/15 py-8 md:flex-row md:items-center md:justify-between">
