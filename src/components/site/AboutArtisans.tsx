@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import { Linkedin } from "lucide-react";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { artisans, type Artisan } from "@/lib/site-content";
 import { useScrollProgress } from "@/lib/useScrollProgress";
@@ -185,24 +184,39 @@ function ArtisanCard({
           <p className="mt-1 text-[0.68rem] font-medium uppercase tracking-[0.24em] text-olive-deep">
             {artisan.role}
           </p>
-          {artisan.linkedin ? (
-            <a
-              href={artisan.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`${artisan.name} on LinkedIn`}
-              className="mt-3 inline-flex h-8 w-8 items-center justify-center rounded-full border border-foreground/25 text-foreground transition-colors hover:border-olive-deep hover:text-olive-deep"
-            >
-              <Linkedin size={16} aria-hidden="true" className="text-[#0A66C2]" />
-            </a>
-          ) : (
-            <span
-              aria-hidden="true"
-              className="mt-3 inline-flex h-8 w-8 items-center justify-center rounded-full border border-foreground/15 opacity-40"
-            >
-              <Linkedin size={16} className="text-[#0A66C2]" />
-            </span>
-          )}
+           {artisan.linkedin ? (
+             <a
+               href={artisan.linkedin}
+               target="_blank"
+               rel="noopener noreferrer"
+               aria-label={`${artisan.name} on LinkedIn`}
+               className="mt-3 inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#0A66C2] text-cream transition-colors hover:bg-[#004182]"
+             >
+               <svg
+                 viewBox="0 0 24 24"
+                 width="16"
+                 height="16"
+                 aria-hidden="true"
+                 fill="currentColor"
+               >
+                 <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+               </svg>
+             </a>
+           ) : (
+             <span
+               aria-hidden="true"
+               className="mt-3 inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#0A66C2]/40 text-cream/60"
+             >
+               <svg
+                 viewBox="0 0 24 24"
+                 width="16"
+                 height="16"
+                 fill="currentColor"
+               >
+                 <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+               </svg>
+             </span>
+           )}
         </div>
     </article>
   );

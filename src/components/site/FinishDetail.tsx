@@ -197,7 +197,7 @@ export function FinishDetail({ name, note, images }: FinishProps) {
             <h1 className="mt-4 font-display text-[clamp(2.2rem,3.6vw,3.4rem)] font-light leading-none">
               {name} Lime Plaster
             </h1>
-            <p className="mt-4 text-lg text-muted-foreground">{note}</p>
+            <p className="mt-2 text-lg text-muted-foreground">{note}</p>
             <div className="mt-6 space-y-3 text-base leading-snug text-muted-foreground">
               <p>
                 {name} Lime Plaster brings depth and quiet character to a wall. Made from lime and natural

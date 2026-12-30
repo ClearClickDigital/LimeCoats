@@ -167,7 +167,7 @@ export function HowWeWork() {
           </h2>
         </Reveal>
 
-        <ol className="mx-auto mt-14 grid max-w-[14rem] grid-cols-1 gap-4 sm:max-w-md sm:grid-cols-2 lg:max-w-[46rem] lg:grid-cols-4">
+        <ol className="mx-auto mt-14 grid max-w-[16rem] grid-cols-1 gap-4 sm:max-w-xl sm:grid-cols-2 lg:max-w-[52rem] lg:grid-cols-4">
           {steps.map((step, i) => {
             const active = touchOpen === i;
             return (
