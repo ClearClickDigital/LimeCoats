@@ -13,8 +13,13 @@ const SHRINK_DISTANCE = 240;
 
 export function SiteHeader({ solid = false }: { solid?: boolean }) {
   const ref = useRef<HTMLElement>(null);
-  const [open, setOpen] = useState(false);
-  const href = useSectionHref();
+const [open, setOpen] = useState(false);
+const [finishesOpen, setFinishesOpen] = useState(false);
+const href = useSectionHref();
+
+useEffect(() => {
+  if (open) setFinishesOpen(false);
+}, [open]);
 
   useEffect(() => {
     const el = ref.current;
@@ -142,9 +147,9 @@ export function SiteHeader({ solid = false }: { solid?: boolean }) {
         aria-modal="true"
         aria-label="Menu"
         hidden={!open}
-        className="fixed inset-0 z-[60] flex flex-col bg-ink px-6 pb-10 pt-6 text-cream lg:hidden"
+        className="fixed inset-0 z-[60] flex flex-col bg-ink px-6 pt-6 text-cream lg:hidden h-[100dvh] overflow-hidden"
       >
-        <div className="flex items-center justify-between">
+        <div className="flex shrink-0 items-center justify-between">
           <span className="flex items-center gap-3">
             <BrandMark className="w-9 text-olive-soft" />
             <span className="font-wordmark text-lg font-semibold tracking-[0.2em]">LIMECOATS</span>
@@ -157,16 +162,47 @@ export function SiteHeader({ solid = false }: { solid?: boolean }) {
             Close
           </button>
         </div>
-        <nav aria-label="Mobile" className="mt-12 flex flex-col">
+        <nav aria-label="Mobile" className="mt-8 flex-1 overflow-y-auto pb-6">
           {navLinks.map((link, i) => (
             <div key={link.href}>
               {"children" in link && link.children ? (
-                <span className="flex items-baseline gap-5 border-b border-cream/15 py-4 font-display text-4xl font-light">
-                  <span className="w-6 font-sans text-[0.65rem] tracking-[0.2em] text-olive-soft">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  {link.label}
-                </span>
+                <>
+                  <button
+                    type="button"
+                    aria-expanded={finishesOpen}
+                    onClick={() => setFinishesOpen((v) => !v)}
+                    className="flex w-full items-baseline justify-between gap-5 border-b border-cream/15 py-4 font-display text-4xl font-light"
+                  >
+                    <span className="flex items-baseline gap-5">
+                      <span className="w-6 font-sans text-[0.65rem] tracking-[0.2em] text-olive-soft">
+                        {String(i + 1).padStart(2, "0")}
+                      </span>
+                      {link.label}
+                    </span>
+                    <span
+                      aria-hidden="true"
+                      className={`text-2xl transition-transform duration-300 ${finishesOpen ? "rotate-180" : ""}`}
+                    >
+                      ▾
+                    </span>
+                  </button>
+                  <div
+                    className={`overflow-hidden transition-all duration-300 ${finishesOpen ? "max-h-[40rem] opacity-100" : "max-h-0 opacity-0"}`}
+                  >
+                    <div className="flex flex-col border-b border-cream/15 pb-2 pl-12">
+                      {link.children.map((c) => (
+                        <Link
+                          key={c.href}
+                          href={href(c.href)}
+                          onClick={() => setOpen(false)}
+                          className="py-2 text-sm font-normal tracking-[0.16em] text-cream/70 hover:text-cream"
+                        >
+                          {c.label}
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+                </>
               ) : (
                 <Link
                   href={href(link.href)}
@@ -179,24 +215,10 @@ export function SiteHeader({ solid = false }: { solid?: boolean }) {
                   {link.label}
                 </Link>
               )}
-              {"children" in link && link.children ? (
-                <div className="flex flex-col border-b border-cream/15 pb-2 pl-12">
-                  {link.children.map((c) => (
-                    <Link
-                      key={c.href}
-                      href={href(c.href)}
-                      onClick={() => setOpen(false)}
-                      className="py-2 text-sm font-normal tracking-[0.16em] text-cream/70 hover:text-cream"
-                    >
-                      {c.label}
-                    </Link>
-                  ))}
-                </div>
-              ) : null}
             </div>
           ))}
         </nav>
-        <div className="mt-auto space-y-1 text-sm text-cream/75">
+        <div className="shrink-0 space-y-1 text-sm text-cream/75 pb-6">
           <CornerButton size="compact" href={contact.phoneHref} className="mb-2">
             Book a visit
           </CornerButton>
