@@ -4,11 +4,10 @@ import { useState } from "react";
 import { SiteHeader } from "./SiteHeader";
 import { SiteFooter } from "./SiteFooter";
 import { CornerButton } from "./CornerButton";
-import { SectionLabel } from "./Brand";
 import { Reveal } from "./Reveal";
 import { PageBanner } from "./PageBanner";
 import { contact, finishes } from "@/lib/site-content";
-import { MapPin, Mail, Phone, Instagram, User } from "lucide-react";
+import { MapPin, Mail, Phone, Instagram, MessageSquare, SwatchBook, CalendarCheck } from "lucide-react";
 import Link from "next/link";
 
 const VISIT_IMAGE = "/assets/about-us-1.webp";
@@ -18,9 +17,9 @@ function VisitSection() {
   const hasVideo = false; // contact.mp4 not present
 
   return (
-    <section className="bg-background py-16 md:py-20">
+    <section className="bg-background pb-8 pt-16 md:pb-10 md:pt-20">
       <div className="site-container">
-        <div className="grid gap-0 overflow-hidden rounded-2xl md:grid-cols-[65%_35%] md:h-[32rem]">
+        <div className="grid gap-0 overflow-hidden rounded-[28px] md:grid-cols-[65%_35%] md:h-[32rem]">
           <div className="relative aspect-video md:aspect-auto md:h-full bg-sand">
             {hasVideo ? (
               <video
@@ -100,73 +99,53 @@ function VisitSection() {
   );
 }
 
-function ContactDetails() {
+const steps = [
+  { Icon: MessageSquare, text: "Tell us about your space." },
+  { Icon: SwatchBook, text: "We discuss finishes and see samples." },
+  { Icon: CalendarCheck, text: "We plan the work with you." },
+];
+
+function ContactWay({ icon, children }: { icon: React.ReactNode; children: React.ReactNode }) {
   return (
-    <div className="space-y-6">
-      <div className="flex items-start gap-4">
-        <MapPin size={18} strokeWidth={1.5} className="mt-0.5 shrink-0 text-olive-deep" />
-        <address className="text-base leading-snug text-foreground not-italic">
-          {contact.addressLines.map((line, i) => (
-            <span key={i} className="block">
-              {line}
-            </span>
-          ))}
-        </address>
-      </div>
-      <div className="flex items-start gap-4">
-        <Phone size={18} strokeWidth={1.5} className="mt-0.5 shrink-0 text-olive-deep" />
-        <div>
-          <p className="text-[0.7rem] font-medium uppercase tracking-[0.24em] text-olive-deep">
-            Speak to
-          </p>
-          <p className="mt-1 text-base text-foreground">{contact.person}</p>
-          <a
-            href={contact.phoneHref}
-            className="mt-1 block text-base text-olive-deep underline-offset-4 hover:underline"
-          >
-            {contact.phoneDisplay}
-          </a>
-        </div>
-      </div>
-      <div className="flex items-start gap-4">
-        <Mail size={18} strokeWidth={1.5} className="mt-0.5 shrink-0 text-olive-deep" />
-        <div>
-          <p className="text-[0.7rem] font-medium uppercase tracking-[0.24em] text-olive-deep">
-            Write to
-          </p>
-          <a
-            href={`mailto:${contact.email}`}
-            className="mt-1 block text-base text-foreground underline-offset-4 hover:underline"
-          >
-            {contact.email}
-          </a>
-        </div>
-      </div>
-      <div className="flex items-start gap-4">
-        <Instagram size={18} strokeWidth={1.5} className="mt-0.5 shrink-0 text-olive-deep" />
-        <div>
-          <p className="text-[0.7rem] font-medium uppercase tracking-[0.24em] text-olive-deep">
-            Instagram
-          </p>
-          <a
-            href={contact.instagramUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-1 block text-base text-foreground underline-offset-4 hover:underline"
-          >
+    <div className="flex min-w-0 items-center gap-3">
+      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-olive text-olive-deep">
+        {icon}
+      </span>
+      <div className="min-w-0 break-words text-sm leading-snug text-foreground">{children}</div>
+    </div>
+  );
+}
+
+function ContactDetails() {
+  const link = "underline-offset-4 hover:underline";
+  return (
+    <div className="min-w-0 self-center p-3 md:p-5">
+      <span className="inline-block rounded-full border border-olive/30 bg-background px-3.5 py-1 text-xs text-olive-deep">
+        Start your project
+      </span>
+      <h2 className="mt-5 font-display text-[clamp(2.25rem,4.6vw,3.5rem)] font-light leading-[1.08]">
+        Let&rsquo;s talk about <em className="text-olive-deep">your walls</em>
+      </h2>
+      <p className="mt-4 max-w-[42ch] text-base leading-relaxed text-muted-foreground">
+        A single feature wall or a whole home, we&rsquo;d love to hear from you. Send us the form or
+        reach us directly.
+      </p>
+      <div className="mt-8 grid gap-5 sm:grid-cols-2">
+        <ContactWay icon={<Phone size={18} strokeWidth={1.5} />}>
+          {contact.person}
+          <a href={contact.phoneHref} className={`block ${link}`}>{contact.phoneDisplay}</a>
+        </ContactWay>
+        <ContactWay icon={<Mail size={18} strokeWidth={1.5} />}>
+          <a href={`mailto:${contact.email}`} className={link}>{contact.email}</a>
+        </ContactWay>
+        <ContactWay icon={<MapPin size={18} strokeWidth={1.5} />}>
+          <address className="not-italic">{contact.addressLines.join(" ")}</address>
+        </ContactWay>
+        <ContactWay icon={<Instagram size={18} strokeWidth={1.5} />}>
+          <a href={contact.instagramUrl} target="_blank" rel="noopener noreferrer" className={link}>
             {contact.instagramHandle}
           </a>
-        </div>
-      </div>
-      <div className="mt-8 space-y-2">
-        <p className="text-[0.7rem] font-medium uppercase tracking-[0.24em] text-olive-deep">
-          What happens next
-        </p>
-        <ol className="space-y-1 text-sm text-foreground">
-          <li>01 Tell us about your space.</li>
-          <li>02 We discuss finishes and see samples.</li>
-          <li>03 We plan the work with you.</li>
-        </ol>
+        </ContactWay>
       </div>
     </div>
   );
@@ -227,93 +206,100 @@ function EnquiryForm() {
   };
 
   return (
-    <div className="rounded-2xl bg-sand p-6 md:p-8">
+    <div className="min-w-0 rounded-[20px] bg-ink p-6 md:p-8">
       <form onSubmit={handleSubmit} className="space-y-5">
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="grid gap-4 sm:grid-cols-2">
           <div>
-            <label className="block text-[0.7rem] uppercase tracking-[0.24em] text-olive-deep mb-1">
+            <label htmlFor="name" className="mb-1 block text-[0.7rem] uppercase tracking-[0.24em] text-olive-soft">
               Name
             </label>
             <input
+              id="name"
               type="text"
               value={form.name}
               onChange={handleChange("name")}
-              className="w-full rounded border border-olive/30 bg-background px-3 py-2 text-foreground focus:outline-none focus:ring-2 focus:ring-olive-soft"
+              className="w-full rounded-md border border-olive-soft/25 bg-cream/10 px-3 py-2.5 text-cream placeholder:text-cream/50 focus:outline-none focus:ring-2 focus:ring-olive-soft"
               placeholder="Your name"
             />
-            {errors.name && <p className="mt-1 text-xs text-red-500">{errors.name}</p>}
+            {errors.name && <p className="mt-1 text-xs text-red-400">{errors.name}</p>}
           </div>
           <div>
-            <label className="block text-[0.7rem] uppercase tracking-[0.24em] text-olive-deep mb-1">
+            <label htmlFor="email" className="mb-1 block text-[0.7rem] uppercase tracking-[0.24em] text-olive-soft">
               Email
             </label>
             <input
+              id="email"
               type="email"
               value={form.email}
               onChange={handleChange("email")}
-              className="w-full rounded border border-olive/30 bg-background px-3 py-2 text-foreground focus:outline-none focus:ring-2 focus:ring-olive-soft"
+              className="w-full rounded-md border border-olive-soft/25 bg-cream/10 px-3 py-2.5 text-cream placeholder:text-cream/50 focus:outline-none focus:ring-2 focus:ring-olive-soft"
               placeholder="you@example.com"
             />
-            {errors.email && <p className="mt-1 text-xs text-red-500">{errors.email}</p>}
+            {errors.email && <p className="mt-1 text-xs text-red-400">{errors.email}</p>}
           </div>
         </div>
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="grid gap-4 sm:grid-cols-2">
           <div>
-            <label className="block text-[0.7rem] uppercase tracking-[0.24em] text-olive-deep mb-1">
+            <label htmlFor="phone" className="mb-1 block text-[0.7rem] uppercase tracking-[0.24em] text-olive-soft">
               Phone
             </label>
             <input
+              id="phone"
               type="tel"
               value={form.phone}
               onChange={handleChange("phone")}
-              className="w-full rounded border border-olive/30 bg-background px-3 py-2 text-foreground focus:outline-none focus:ring-2 focus:ring-olive-soft"
+              className="w-full rounded-md border border-olive-soft/25 bg-cream/10 px-3 py-2.5 text-cream placeholder:text-cream/50 focus:outline-none focus:ring-2 focus:ring-olive-soft"
               placeholder="+91 98765 43210"
             />
           </div>
           <div>
-            <label className="block text-[0.7rem] uppercase tracking-[0.24em] text-olive-deep mb-1">
+            <label htmlFor="interest" className="mb-1 block text-[0.7rem] uppercase tracking-[0.24em] text-olive-soft">
               Interested in
             </label>
             <select
+              id="interest"
               value={form.interest}
               onChange={handleChange("interest")}
-              className="w-full rounded border border-olive/30 bg-background px-3 py-2 text-foreground focus:outline-none focus:ring-2 focus:ring-olive-soft"
+              className="w-full rounded-md border border-olive-soft/25 bg-cream/10 px-3 py-2.5 text-cream placeholder:text-cream/50 focus:outline-none focus:ring-2 focus:ring-olive-soft"
             >
-              <option value="">Select a finish</option>
+              <option value="" className="bg-ink text-cream">Select a finish</option>
               {finishes.map((f) => (
-                <option key={f.name} value={f.name}>
+                <option key={f.name} value={f.name} className="bg-ink text-cream">
                   {f.name}
                 </option>
               ))}
-              <option value="Not sure yet">Not sure yet</option>
+              <option value="Not sure yet" className="bg-ink text-cream">Not sure yet</option>
             </select>
           </div>
         </div>
         <div>
-          <label className="block text-[0.7rem] uppercase tracking-[0.24em] text-olive-deep mb-1">
+          <label htmlFor="details" className="mb-1 block text-[0.7rem] uppercase tracking-[0.24em] text-olive-soft">
             Project details
           </label>
           <textarea
+            id="details"
             value={form.details}
             onChange={handleChange("details")}
             rows={4}
-            className="w-full rounded border border-olive/30 bg-background px-3 py-2 text-foreground focus:outline-none focus:ring-2 focus:ring-olive-soft"
+            className="w-full rounded-md border border-olive-soft/25 bg-cream/10 px-3 py-2.5 text-cream placeholder:text-cream/50 focus:outline-none focus:ring-2 focus:ring-olive-soft"
             placeholder="Tell us about your space"
           />
-          {errors.details && <p className="mt-1 text-xs text-red-500">{errors.details}</p>}
+          {errors.details && <p className="mt-1 text-xs text-red-400">{errors.details}</p>}
         </div>
         <div className="pt-2">
           {status === "success" ? (
-            <p className="text-sm text-olive-deep">
+            <p className="text-sm text-cream">
               Thank you! We'll be in touch soon. You can also email us at {contact.email}.
             </p>
           ) : (
             <>
-              <CornerButton type="submit" disabled={status === "submitting"}>
-                {status === "submitting" ? "Sending..." : "Send enquiry"}
-              </CornerButton>
+              <div className="flex justify-end">
+                <CornerButton type="submit" disabled={status === "submitting"} light className="text-cream">
+                  {status === "submitting" ? "Sending..." : "Send enquiry"}
+                </CornerButton>
+              </div>
               {status === "error" && (
-                <p className="mt-2 text-xs text-red-500">{errorMsg}</p>
+                <p className="mt-2 text-xs text-red-400">{errorMsg}</p>
               )}
             </>
           )}
@@ -326,7 +312,7 @@ function EnquiryForm() {
 export function ContactPage() {
   return (
     <>
-      <SiteHeader solid />
+      <SiteHeader />
       <main id="contact-page">
         <PageBanner
           label="Contact"
@@ -340,28 +326,31 @@ export function ContactPage() {
           imagePosition="right center"
         />
         <VisitSection />
-        <section className="bg-background py-16 md:py-20" id="enquiry">
-          <div className="site-container">
-            <Reveal className="text-center">
-              <div className="flex justify-center text-olive-deep">
-                <SectionLabel index="">Contact</SectionLabel>
-              </div>
-              <h2 className="mt-6 font-display text-[clamp(2.2rem,3.6vw,3.4rem)] font-light leading-tight">
-                Let's talk about your walls
-              </h2>
-              <div className="mx-auto mt-4 h-px w-12 bg-olive-deep" />
-              <p className="mt-4 text-base leading-relaxed text-muted-foreground">
-                A single feature wall or a whole home, we'd love to hear from you.
-              </p>
-            </Reveal>
-            <div className="mt-12 grid gap-12 lg:grid-cols-2">
-              <ContactDetails />
-              <EnquiryForm />
-            </div>
+    <section className="scroll-mt-24 bg-background pt-8 pb-16 md:pt-10 md:pb-20" id="enquiry">
+      <div className="site-container">
+        <ol className="mb-4 grid gap-4 md:grid-cols-3">
+          {steps.map(({ Icon, text }) => (
+            <li
+              key={text}
+              className="flex items-center gap-3.5 rounded-[18px] bg-sand px-5 py-[1.125rem] text-[0.95rem] leading-snug text-foreground"
+            >
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-olive bg-background text-olive-deep">
+                <Icon size={22} strokeWidth={1.4} aria-hidden="true" />
+              </span>
+              {text}
+            </li>
+          ))}
+        </ol>
+        <Reveal>
+          <div className="grid gap-8 rounded-[28px] bg-sand p-4 md:p-7 lg:grid-cols-[1.1fr_1fr]">
+            <ContactDetails />
+            <EnquiryForm />
           </div>
-        </section>
+        </Reveal>
+      </div>
+    </section>
       </main>
-      <SiteFooter hideContactBlock />
+      <SiteFooter />
     </>
   );
 }
