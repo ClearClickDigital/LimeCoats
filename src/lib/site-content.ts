@@ -1,3 +1,4 @@
+
 /**
  * All page copy, lists and asset references in one place.
  *
@@ -38,154 +39,11 @@ export const socials = {
   },
 } as const;
 
-export const navLinks = [
-  { label: "About", href: "/about" },
-  { label: "Why lime", href: "#benefits" },
-  { label: "Finishes", href: "#finishes" },
-  { label: "Projects", href: "#projects" },
-  { label: "Instagram", href: "#reels" },
-  { label: "Contact", href: "#contact" },
-] as const;
+import { slugify } from "./finish-content";
 
-export const distinctions = [
-  {
-    title: "Bespoke artistry",
-    text: "Every surface is applied by hand, so no two walls are quite the same.",
-  },
-  {
-    title: "End-to-end service",
-    text: "One team, from the first consultation through to aftercare.",
-  },
-  {
-    title: "Eco-first approach",
-    text: "Natural, mineral materials chosen before anything synthetic.",
-  },
-  {
-    title: "European-grade materials",
-    text: "Premium lime and pigments, selected for depth and longevity.",
-  },
-] as const;
 
-export const benefits = [
-  {
-    key: "breathable",
-    title: "Breathable",
-    text: "Moisture escapes freely, so there is no trapped damp, peeling or mould.",
-  },
-  {
-    key: "eco",
-    title: "Eco friendly",
-    text: "Natural minerals that reabsorb carbon dioxide while curing, with zero plastic waste.",
-  },
-  {
-    key: "lasting",
-    title: "Long lasting",
-    text: "Bonds into the wall through natural carbonation. Not just a coating.",
-  },
-  {
-    key: "healthy",
-    title: "Healthy",
-    text: "Zero VOC, toxin-free and naturally antibacterial.",
-  },
-] as const;
 
-export type BenefitKey = (typeof benefits)[number]["key"];
 
-export const finishes = [
-  {
-    name: "Colour Wash",
-    image: asset("finish-colour-wash.webp"),
-    note: "Translucent layers with soft, cloudy movement.",
-  },
-  {
-    name: "Stucco",
-    image: asset("finish-stucco.webp"),
-    note: "A fine, matte plaster with a quiet mineral grain.",
-  },
-  {
-    name: "Venetian",
-    image: asset("finish-venetian.webp"),
-    note: "Burnished by trowel to a deep, marble-like polish.",
-  },
-  {
-    name: "Pearl Silk",
-    image: asset("finish-pearl-silk.webp"),
-    note: "A silky surface that shifts gently with the light.",
-  },
-  {
-    name: "Stone",
-    image: asset("finish-stone.webp"),
-    note: "The grain and weight of natural stone, without the joints.",
-  },
-  {
-    name: "Concrete",
-    image: asset("finish-concrete.webp"),
-    note: "A raw, cast look with the warmth of lime.",
-  },
-  {
-    name: "Metallic",
-    image: asset("finish-metallic.webp"),
-    note: "Mineral colour layered with a patinated, metallic glow.",
-  },
-  {
-    name: "Pitted",
-    image: asset("finish-pitted.webp"),
-    note: "A smooth surface scattered with small natural pits.",
-  },
-  {
-    name: "Drag",
-    image: asset("finish-drag.webp"),
-    note: "Hand-dragged lines that give the wall a vertical rhythm.",
-  },
-  {
-    name: "Travertine",
-    image: asset("finish-travertine.webp"),
-    note: "Banded layers and fine voids, like cut travertine.",
-  },
-  {
-    name: "Terrazzo Flooring",
-    image: asset("finish-terrazzo.webp"),
-    note: "Stone chips set in a honed, speckled floor.",
-  },
-  {
-    name: "Flooring",
-    image: asset("finish-flooring.webp"),
-    note: "A seamless floor, poured and finished without joints.",
-  },
-  {
-    name: "Rough Concrete",
-    image: asset("finish-concrete.webp"),
-    note: "A coarse, exposed concrete with a hand-finished texture.",
-  },
-  {
-    name: "Rough Stone Finish",
-    image: asset("finish-stone.webp"),
-    note: "A roughened stone-like finish with a natural, uneven surface.",
-  },
-  {
-    name: "Smooth Concrete",
-    image: asset("finish-concrete.webp"),
-    note: "A fine, smooth concrete finish with a quiet mineral sheen.",
-  },
-  {
-    name: "Decorative Silk",
-    image: asset("silver-silk.webp"),
-    note: "A silky, decorative finish with a soft sheen and subtle movement.",
-  },
-] as const;
-
-export const reels = [
-  { image: asset("reels/dhpphmkbfdk.webp"), url: "https://www.instagram.com/reel/DhPPHMkBFdk/" },
-  { image: asset("reels/dgxlou7go-m.webp"), url: "https://www.instagram.com/reel/DgxLoU7go-m/" },
-  { image: asset("reels/dgt186muqkm.webp"), url: "https://www.instagram.com/reel/Dgt186muQKM/" },
-  { image: asset("reels/dght99vhi3h.webp"), url: "https://www.instagram.com/reel/Dght99VhI3H/" },
-  { image: asset("reels/dgcnebimviy.webp"), url: "https://www.instagram.com/reel/DgcnEBiMvIy/" },
-  { image: asset("reels/dgxdepbmnao.webp"), url: "https://www.instagram.com/reel/DgXdEpBMNao/" },
-  { image: asset("reels/dgsqhdfzxdf.webp"), url: "https://www.instagram.com/reel/DgSQhDFzxDF/" },
-  { image: asset("reels/dgh1srlsead.webp"), url: "https://www.instagram.com/reel/DgH1sRLsEAd/" },
-  { image: asset("reels/dgae2t2syzf.webp"), url: "https://www.instagram.com/reel/DgAe2T2sYzF/" },
-  { image: asset("reels/df6tf1dbxto.webp"), url: "https://www.instagram.com/reel/Df6TF1dBXtO/" },
-];
 
 export const clients = [
   {
@@ -597,3 +455,155 @@ export const artisans: Artisan[] = [
     image: asset("artisans/04.webp"),
   },
 ];
+export const distinctions = [
+  {
+    title: "Bespoke artistry",
+    text: "Every surface is applied by hand, so no two walls are quite the same.",
+  },
+  {
+    title: "End-to-end service",
+    text: "One team, from the first consultation through to aftercare.",
+  },
+  {
+    title: "Eco-first approach",
+    text: "Natural, mineral materials chosen before anything synthetic.",
+  },
+  {
+    title: "European-grade materials",
+    text: "Premium lime and pigments, selected for depth and longevity.",
+  },
+] as const;
+
+export const benefits = [
+  {
+    key: "breathable",
+    title: "Breathable",
+    text: "Moisture escapes freely, so there is no trapped damp, peeling or mould.",
+  },
+  {
+    key: "eco",
+    title: "Eco friendly",
+    text: "Natural minerals that reabsorb carbon dioxide while curing, with zero plastic waste.",
+  },
+  {
+    key: "lasting",
+    title: "Long lasting",
+    text: "Bonds into the wall through natural carbonation. Not just a coating.",
+  },
+  {
+    key: "healthy",
+    title: "Healthy",
+    text: "Zero VOC, toxin-free and naturally antibacterial.",
+  },
+] as const;
+
+export type BenefitKey = (typeof benefits)[number]["key"];
+
+export const finishes = [
+  {
+    name: "Colour Wash",
+    image: asset("finish-colour-wash.webp"),
+    note: "Translucent layers with soft, cloudy movement.",
+  },
+  {
+    name: "Stucco",
+    image: asset("finish-stucco.webp"),
+    note: "A fine, matte plaster with a quiet mineral grain.",
+  },
+  {
+    name: "Venetian",
+    image: asset("finish-venetian.webp"),
+    note: "Burnished by trowel to a deep, marble-like polish.",
+  },
+  {
+    name: "Pearl Silk",
+    image: asset("finish-pearl-silk.webp"),
+    note: "A silky surface that shifts gently with the light.",
+  },
+  {
+    name: "Stone",
+    image: asset("finish-stone.webp"),
+    note: "The grain and weight of natural stone, without the joints.",
+  },
+  {
+    name: "Concrete",
+    image: asset("finish-concrete.webp"),
+    note: "A raw, cast look with the warmth of lime.",
+  },
+  {
+    name: "Metallic",
+    image: asset("finish-metallic.webp"),
+    note: "Mineral colour layered with a patinated, metallic glow.",
+  },
+  {
+    name: "Pitted",
+    image: asset("finish-pitted.webp"),
+    note: "A smooth surface scattered with small natural pits.",
+  },
+  {
+    name: "Drag",
+    image: asset("finish-drag.webp"),
+    note: "Hand-dragged lines that give the wall a vertical rhythm.",
+  },
+  {
+    name: "Travertine",
+    image: asset("finish-travertine.webp"),
+    note: "Banded layers and fine voids, like cut travertine.",
+  },
+  {
+    name: "Terrazzo Flooring",
+    image: asset("finish-terrazzo.webp"),
+    note: "Stone chips set in a honed, speckled floor.",
+  },
+  {
+    name: "Flooring",
+    image: asset("finish-flooring.webp"),
+    note: "A seamless floor, poured and finished without joints.",
+  },
+  {
+    name: "Rough Concrete",
+    image: asset("finish-concrete.webp"),
+    note: "A coarse, exposed concrete with a hand-finished texture.",
+  },
+  {
+    name: "Rough Stone Finish",
+    image: asset("finish-stone.webp"),
+    note: "A roughened stone-like finish with a natural, uneven surface.",
+  },
+  {
+    name: "Smooth Concrete",
+    image: asset("finish-concrete.webp"),
+    note: "A fine, smooth concrete finish with a quiet mineral sheen.",
+  },
+  {
+    name: "Decorative Silk",
+    image: asset("silver-silk.webp"),
+    note: "A silky, decorative finish with a soft sheen and subtle movement.",
+  },
+] as const;
+export const navLinks = [
+  { label: "Home", href: "/" },
+  {
+    label: "Finishes",
+    href: "/finishes",
+    children: finishes.map((f) => ({ label: f.name, href: `/finishes/${slugify(f.name)}` })),
+  },
+  { label: "Projects", href: "/projects" },
+  { label: "Partnership", href: "/partnership" },
+  { label: "About", href: "/about" },
+  { label: "Contact", href: "#contact" },
+] as const;
+
+export const reels = [
+  { image: asset("reels/dhpphmkbfdk.webp"), url: "https://www.instagram.com/reel/DhPPHMkBFdk/" },
+  { image: asset("reels/dgxlou7go-m.webp"), url: "https://www.instagram.com/reel/DgxLoU7go-m/" },
+  { image: asset("reels/dgt186muqkm.webp"), url: "https://www.instagram.com/reel/Dgt186muQKM/" },
+  { image: asset("reels/dght99vhi3h.webp"), url: "https://www.instagram.com/reel/Dght99VhI3H/" },
+  { image: asset("reels/dgcnebimviy.webp"), url: "https://www.instagram.com/reel/DgcnEBiMvIy/" },
+  { image: asset("reels/dgxdepbmnao.webp"), url: "https://www.instagram.com/reel/DgXdEpBMNao/" },
+  { image: asset("reels/dgsqhdfzxdf.webp"), url: "https://www.instagram.com/reel/DgSQhDFzxDF/" },
+  { image: asset("reels/dgh1srlsead.webp"), url: "https://www.instagram.com/reel/DgH1sRLsEAd/" },
+  { image: asset("reels/dgae2t2syzf.webp"), url: "https://www.instagram.com/reel/DgAe2T2sYzF/" },
+  { image: asset("reels/df6tf1dbxto.webp"), url: "https://www.instagram.com/reel/Df6TF1dBXtO/" },
+];
+

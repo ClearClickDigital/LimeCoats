@@ -1,0 +1,10 @@
+const fs = require("fs");
+const sc = fs.readFileSync("src/lib/site-content.ts", "utf8");
+const navIdx = sc.indexOf("export const navLinks");
+console.log("navLinks block:", sc.slice(navIdx, navIdx + 500));
+const hdr = fs.readFileSync("src/components/site/SiteHeader.tsx", "utf8");
+console.log("desktop dropdown:", hdr.includes("children") && hdr.includes("▾"));
+console.log("mobile children:", hdr.includes("link.children"));
+const art = fs.readFileSync("src/components/site/AboutArtisans.tsx", "utf8");
+console.log("linkedin blue:", art.includes("text-[#0A66C2]"));
+console.log("partnership page:", fs.existsSync("app/partnership/page.tsx"));

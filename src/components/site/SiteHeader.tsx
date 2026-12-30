@@ -68,16 +68,49 @@ export function SiteHeader({ solid = false }: { solid?: boolean }) {
           </Link>
 
           <nav aria-label="Main" className="hidden items-center gap-9 lg:flex">
-            {navLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={href(link.href)}
-                className="group relative whitespace-nowrap py-2 text-[0.72rem] font-medium uppercase tracking-[0.22em] text-cream/85 transition-colors hover:text-cream"
-              >
-                {link.label}
-                <span className="absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 bg-olive-soft transition-transform duration-500 group-hover:scale-x-100" />
-              </Link>
-            ))}
+            {navLinks.map((link) =>
+              "children" in link && link.children ? (
+                <div key={link.href} className="relative group">
+                  <button
+                    type="button"
+                    className="flex items-center gap-1 whitespace-nowrap py-2 text-[0.72rem] font-medium uppercase tracking-[0.22em] text-cream/85 transition-colors hover:text-cream"
+                  >
+                    {link.label}
+                    <span aria-hidden="true" className="text-[0.6em] transition-transform group-hover:translate-y-0.5">
+                      ▾
+                    </span>
+                  </button>
+                  <div className="invisible absolute left-0 top-full z-50 w-[34rem] max-w-[calc(100vw-2rem)] translate-y-2 rounded-md bg-ink p-4 opacity-0 shadow-xl transition-all duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 lg:grid-cols-3 md:grid-cols-2 grid grid-cols-3 gap-x-6 gap-y-2">
+                    {[
+                      link.children.slice(0, 6),
+                      link.children.slice(6, 11),
+                      link.children.slice(11, 16),
+                    ].map((col, ci) => (
+                      <div key={ci} className="flex flex-col">
+                        {col.map((c) => (
+                          <Link
+                            key={c.href}
+                            href={href(c.href)}
+                            className="block whitespace-nowrap rounded-sm px-2 py-1.5 text-[0.72rem] uppercase tracking-[0.18em] text-cream/80 hover:bg-white/10 hover:text-cream"
+                          >
+                            {c.label}
+                          </Link>
+                        ))}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              ) : (
+                <Link
+                  key={link.href}
+                  href={href(link.href)}
+                  className="group relative whitespace-nowrap py-2 text-[0.72rem] font-medium uppercase tracking-[0.22em] text-cream/85 transition-colors hover:text-cream"
+                >
+                  {link.label}
+                  <span className="absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 bg-olive-soft transition-transform duration-500 group-hover:scale-x-100" />
+                </Link>
+              ),
+            )}
           </nav>
 
           <div className="flex items-center gap-5">
@@ -126,17 +159,41 @@ export function SiteHeader({ solid = false }: { solid?: boolean }) {
         </div>
         <nav aria-label="Mobile" className="mt-12 flex flex-col">
           {navLinks.map((link, i) => (
-            <Link
-              key={link.href}
-              href={href(link.href)}
-              onClick={() => setOpen(false)}
-              className="flex items-baseline gap-5 border-b border-cream/15 py-4 font-display text-4xl font-light"
-            >
-              <span className="w-6 font-sans text-[0.65rem] tracking-[0.2em] text-olive-soft">
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              {link.label}
-            </Link>
+            <div key={link.href}>
+              {"children" in link && link.children ? (
+                <span className="flex items-baseline gap-5 border-b border-cream/15 py-4 font-display text-4xl font-light">
+                  <span className="w-6 font-sans text-[0.65rem] tracking-[0.2em] text-olive-soft">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  {link.label}
+                </span>
+              ) : (
+                <Link
+                  href={href(link.href)}
+                  onClick={() => setOpen(false)}
+                  className="flex items-baseline gap-5 border-b border-cream/15 py-4 font-display text-4xl font-light"
+                >
+                  <span className="w-6 font-sans text-[0.65rem] tracking-[0.2em] text-olive-soft">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  {link.label}
+                </Link>
+              )}
+              {"children" in link && link.children ? (
+                <div className="flex flex-col border-b border-cream/15 pb-2 pl-12">
+                  {link.children.map((c) => (
+                    <Link
+                      key={c.href}
+                      href={href(c.href)}
+                      onClick={() => setOpen(false)}
+                      className="py-2 text-sm font-normal tracking-[0.16em] text-cream/70 hover:text-cream"
+                    >
+                      {c.label}
+                    </Link>
+                  ))}
+                </div>
+              ) : null}
+            </div>
           ))}
         </nav>
         <div className="mt-auto space-y-1 text-sm text-cream/75">

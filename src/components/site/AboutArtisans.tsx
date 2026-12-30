@@ -193,14 +193,14 @@ function ArtisanCard({
               aria-label={`${artisan.name} on LinkedIn`}
               className="mt-3 inline-flex h-8 w-8 items-center justify-center rounded-full border border-foreground/25 text-foreground transition-colors hover:border-olive-deep hover:text-olive-deep"
             >
-              <Linkedin size={16} aria-hidden="true" />
+              <Linkedin size={16} aria-hidden="true" className="text-[#0A66C2]" />
             </a>
           ) : (
             <span
               aria-hidden="true"
-              className="mt-3 inline-flex h-8 w-8 items-center justify-center rounded-full border border-foreground/15 text-foreground/30"
+              className="mt-3 inline-flex h-8 w-8 items-center justify-center rounded-full border border-foreground/15 opacity-40"
             >
-              <Linkedin size={16} />
+              <Linkedin size={16} className="text-[#0A66C2]" />
             </span>
           )}
         </div>
