@@ -328,25 +328,27 @@ export function ContactPage() {
         <VisitSection />
     <section className="scroll-mt-24 bg-background pt-8 pb-16 md:pt-10 md:pb-20" id="enquiry">
       <div className="site-container">
-        <ol className="mb-4 grid gap-4 md:grid-cols-3">
-          {steps.map(({ Icon, text }) => (
-            <li
-              key={text}
-              className="flex items-center gap-3.5 rounded-[18px] bg-sand px-5 py-[1.125rem] text-[0.95rem] leading-snug text-foreground"
-            >
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-olive bg-background text-olive-deep">
-                <Icon size={22} strokeWidth={1.4} aria-hidden="true" />
-              </span>
-              {text}
-            </li>
-          ))}
-        </ol>
-        <Reveal>
-          <div className="grid gap-8 rounded-[28px] bg-sand p-4 md:p-7 lg:grid-cols-[1.1fr_1fr]">
-            <ContactDetails />
-            <EnquiryForm />
-          </div>
-        </Reveal>
+        <div className="mx-auto max-w-6xl">
+          <ol className="mb-4 grid gap-4 md:grid-cols-3">
+            {steps.map(({ Icon, text }) => (
+              <li
+                key={text}
+                className="flex items-center gap-3.5 rounded-[18px] bg-sand px-5 py-[1.125rem] text-[0.95rem] leading-snug text-foreground"
+              >
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-olive bg-background text-olive-deep">
+                  <Icon size={22} strokeWidth={1.4} aria-hidden="true" />
+                </span>
+                {text}
+              </li>
+            ))}
+          </ol>
+          <Reveal>
+            <div className="grid gap-8 rounded-[28px] bg-sand p-4 md:p-7 lg:grid-cols-[1.1fr_1fr]">
+              <ContactDetails />
+              <EnquiryForm />
+            </div>
+          </Reveal>
+        </div>
       </div>
     </section>
       </main>
